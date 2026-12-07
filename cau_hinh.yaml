@@ -60,6 +60,12 @@ phan_tich:
   moc_ti_le: [0.5, 0.8, 1.25, 2.0]
   nhan_nhom: ["Khach dat gap hon 2 lan", "Khach dat hon", "Ngang nhau", "Nha dat hon", "Nha dat gap hon 2 lan"]
   so_doi_hien_thi: 10
+  # Diem ky vong xPts: so nhom phan vi cua chenh lech gia tri d = ln(V_doi / V_doi_thu)
+  so_nhom_xpts: 10
+  # Muc doi: chi xep hang doi co it nhat so mua nay
+  so_mua_toi_thieu: 3
+  # Phan phoi Poisson: chi tinh so ban tu 0 den gia tri nay
+  so_ban_toi_da: 10
 
 # Ket qua chinh thuc khac voi openfootball (tran xu thang). Nguon: quyet dinh ky luat LFP 04/05/2017.
 sua_ket_qua:
