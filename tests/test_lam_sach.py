@@ -5,12 +5,13 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
-from lam_sach import COT_13, lam_sach, thong_ke_lam_sach
-from lop_co_so import BangRongError, CotRongError, ThieuCotError
+from gia_tri_doi_hinh.lam_sach import COT_13, lam_sach, thong_ke_lam_sach
+from gia_tri_doi_hinh.lop_co_so import BangRongError, CotRongError, ThieuCotError
 
-TEP_TD = Path("mau_tran_dau_tho.csv")
-TEP_RS = Path("mau_ra_san_tho.csv")
-TEP_DG = Path("mau_dinh_gia_tho.csv")
+THU_MUC_MAU = Path(__file__).parent / "du_lieu_mau"
+TEP_TD = THU_MUC_MAU / "mau_tran_dau_tho.csv"
+TEP_RS = THU_MUC_MAU / "mau_ra_san_tho.csv"
+TEP_DG = THU_MUC_MAU / "mau_dinh_gia_tho.csv"
 
 
 def test_lam_sach_bang_rong() -> None:
@@ -44,28 +45,16 @@ def test_lam_sach_khong_sua_dau_vao() -> None:
         df = pd.read_csv(tep)
         ban_goc = df.copy(deep=True)
         kq = lam_sach(df)
-        pd.testing.assert_frame_equal(df, ban_goc)
+        pd.testing.assert_frame_equal(df, ban_goc)          # khong sua df
+        pd.testing.assert_frame_equal(kq, lam_sach(df))     # goi lan 2 ra giong lan 1
         assert list(kq.columns) == COT_13
 
 
 def test_thong_ke_lam_sach_khop_so_tinh_tay() -> None:
-    df_td = pd.read_csv(TEP_TD)
-    assert thong_ke_lam_sach(df_td, lam_sach(df_td)) == {
-        "so_dong_truoc": 50,
-        "so_dong_sau": 96,
-        "so_dong_loai": 0,
-    }
-
-    df_rs = pd.read_csv(TEP_RS)
-    assert thong_ke_lam_sach(df_rs, lam_sach(df_rs)) == {
-        "so_dong_truoc": 50,
-        "so_dong_sau": 48,
-        "so_dong_loai": 2,
-    }
-
-    df_dg = pd.read_csv(TEP_DG)
-    assert thong_ke_lam_sach(df_dg, lam_sach(df_dg)) == {
-        "so_dong_truoc": 50,
-        "so_dong_sau": 49,
-        "so_dong_loai": 1,
+    truoc = pd.read_csv(THU_MUC_MAU / "mau_tran_dau_bat_bien.csv")
+    assert thong_ke_lam_sach(truoc, lam_sach(truoc)) == {
+        "gia_tri_thieu": 1,       # dong 4: [cancelled]
+        "ban_ghi_trung": 1,       # dong 2 trung dong 1
+        "kieu_sai": 4,            # 2 dong giu lai x (ngay, ty so)
+        "danh_muc_chuan_hoa": 4,  # 2 dong giu lai x (doi nha, doi khach)
     }
