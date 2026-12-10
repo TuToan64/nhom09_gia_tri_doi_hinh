@@ -13,12 +13,20 @@ def test_ve_bieu_do_tao_du_hinh(tmp_path: Path) -> None:
     df = pd.read_csv(DUONG_DAN_MAU)
     ds_hinh = ve_bieu_do(df, tmp_path)
 
-    assert len(ds_hinh) == 3
+    assert len(ds_hinh) == 4
     for duong_dan in ds_hinh:
         assert isinstance(duong_dan, Path)
         assert duong_dan.exists()
         assert duong_dan.suffix == ".png"
         assert duong_dan.stat().st_size > 0
+
+    ten_mong_doi = {
+        "h1_ket_qua_theo_chenh_lech.png",
+        "h2_spearman_giai_mua.png",
+        "h3_gia_tri_tuong_doi_diem.png",
+        "h4_vuot_ky_vong_doi.png",
+    }
+    assert {p.name for p in ds_hinh} == ten_mong_doi
 
 
 def test_ve_bieu_do_bang_rong(tmp_path: Path) -> None:
