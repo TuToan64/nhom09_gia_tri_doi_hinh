@@ -62,7 +62,8 @@ class NguonVanBanTranDau(NguonDuLieu):
         r"^\s*" + _GIO + r"(?P<nha>.+?)\s+v\s+(?P<khach>.+?)\s{2,}(?P<ty_so>" + _TY_SO + r")\s*$"
     )
     DONG_TRAN_TY_SO_GIUA = re.compile(
-        r"^\s*" + _GIO + r"(?P<nha>.+?)\s{2,}(?P<ty_so>" + _TY_SO + r")\s+(?P<khach>.+?)\s*$"
+        r"^\s*" + _GIO + r"(?P<nha>.+?)\s{2,}(?P<ty_so>" + _TY_SO + r")\s +(?P<khach>.+?)"
+        r"(?:\s+(?P<ghi_chu>\[[a-z]+\]))?\s*$"
     )
 
     def doc(self) -> pd.DataFrame:
