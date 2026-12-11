@@ -154,3 +154,4 @@ def test_nap_du_lieu_csv_mau_ra_san_loc_chuan():
     # Ngày ranh giới 2016-07-01 và 2021-06-30 được giữ lại
     assert "2016-07-01" in df["date"].values
     assert "2021-06-30" in df["date"].values
+    
