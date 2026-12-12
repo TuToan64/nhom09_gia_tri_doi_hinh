@@ -29,7 +29,14 @@ COT_BAT_BUOC: tuple[str, ...] = (
 
 
 def _chuyen_kieu_python(gia_tri: Any, so_chu_so: int = 4) -> Any:
-    """Chuyen gia tri numpy/pandas ve kieu thuan Python; NaN tra ve None."""
+    """Chuyen de quy gia tri numpy/pandas ve kieu thuan Python; NaN tra ve None.
+
+    Tham so:
+        gia_tri: doi tuong can chuyen doi (dict, list, tuple hoac gia tri don).
+        so_chu_so: so chu so thap phan lam tron doi voi so thuc.
+    Tra ve:
+        Gia tri tuong ung thuoc kieu thuan Python (int, float, str, bool hoac None).
+    """
     if isinstance(gia_tri, dict):
         return {str(k): _chuyen_kieu_python(v, so_chu_so) for k, v in gia_tri.items()}
     if isinstance(gia_tri, (list, tuple)):
@@ -48,7 +55,15 @@ def _chuyen_kieu_python(gia_tri: Any, so_chu_so: int = 4) -> Any:
 
 
 def _kiem_tra_bang(df: pd.DataFrame, cot_can: tuple[str, ...] | list[str]) -> None:
-    """Kiem tra DataFrame khong rong va co du cot bat buoc."""
+    """Kiem tra DataFrame dau vao khong rong va co du cac cot bat buoc.
+
+    Tham so:
+        df: bang du lieu can kiem tra.
+        cot_can: danh sach ten cot bat buoc phai co trong df.
+    Ngoai le:
+        BangRongError: khi df la None hoac khong co dong nao.
+        ThieuCotError: khi df thieu it nhat mot cot trong cot_can.
+    """
     if df is None or df.empty:
         raise BangRongError("Bang du lieu dau vao rong.")
     thieu = [c for c in cot_can if c not in df.columns]
