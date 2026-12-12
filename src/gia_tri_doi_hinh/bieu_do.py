@@ -26,13 +26,27 @@ class VeBieuDo:
         self.phan_tich = phan_tich
 
     def _luu_hinh(self, fig: Figure, duong_dan: Path) -> Path:
-        """Gan canvas Agg va luu Figure ra tep PNG."""
+        """Gan FigureCanvasAgg va luu doi tuong Figure ra tep PNG.
+
+        Tham so:
+            fig: doi tuong matplotlib.figure.Figure da ve xong.
+            duong_dan: duong dan tep PNG dau ra.
+        Tra ve:
+            Duong dan Path toi tep hinh da luu.
+        """
         FigureCanvasAgg(fig)
         fig.savefig(duong_dan, dpi=150, bbox_inches="tight")
         return duong_dan
 
     def _ve_muc_tran(self, b2: pd.DataFrame, thu_muc: Path) -> Path:
-        """Ve bieu do 1: cot chong 100% ket qua thuc te kem cham Poisson tu bang b2."""
+        """Ve h1: cot chong 100% ty le ket qua thuc te kem cham du bao Poisson.
+
+        Tham so:
+            b2: bang tong hop muc tran theo nhom_d.
+            thu_muc: thu muc dich de luu tep PNG.
+        Tra ve:
+            Duong dan Path toi tep h1_ket_qua_theo_chenh_lech.png.
+        """
         fig = Figure(figsize=(9.5, 5.5))
         ax = fig.add_subplot(111)
 
@@ -99,7 +113,15 @@ class VeBieuDo:
         spearman_trung_vi: float | None,
         thu_muc: Path,
     ) -> Path:
-        """Ve bieu do 2: heatmap he so Spearman 5 giai x 5 mua tu bang b4."""
+        """Ve h2: ban do nhiet he so tuong quan Spearman cho 5 giai x 5 mua.
+
+        Tham so:
+            b4: bang cheo Spearman (index=giai, columns=mua).
+            spearman_trung_vi: trung vi he so Spearman lay tu PhanTichGiaTri.
+            thu_muc: thu muc dich de luu tep PNG.
+        Tra ve:
+            Duong dan Path toi tep h2_spearman_giai_mua.png.
+        """
         fig = Figure(figsize=(8.5, 5.2))
         ax = fig.add_subplot(111)
 
@@ -141,7 +163,15 @@ class VeBieuDo:
         pearson_ln_r: float | None,
         thu_muc: Path,
     ) -> Path:
-        """Ve bieu do 3: scatter ln(gia tri doi / trung binh giai-mua) vs diem moi tran."""
+        """Ve h3: bieu do phan tan ln_r va diem_moi_tran phan mau theo giai dau.
+
+        Tham so:
+            b1: bang xep hang doi-mua co cot ln_r va diem_moi_tran.
+            pearson_ln_r: he so tuong quan Pearson lay tu PhanTichGiaTri.
+            thu_muc: thu muc dich de luu tep PNG.
+        Tra ve:
+            Duong dan Path toi tep h3_gia_tri_tuong_doi_diem.png.
+        """
         fig = Figure(figsize=(8.5, 5.5))
         ax = fig.add_subplot(111)
 
@@ -175,7 +205,14 @@ class VeBieuDo:
         return self._luu_hinh(fig, thu_muc / "h3_gia_tri_tuong_doi_diem.png")
 
     def _ve_muc_doi(self, b3: pd.DataFrame, thu_muc: Path) -> Path:
-        """Ve bieu do 4: PAE_38 cho top/bottom so_doi_hien_thi doi theo 2 thanh phan."""
+        """Ve h4: PAE_38 cho top/bottom doi tach theo phan hieu so va phan bo ban.
+
+        Tham so:
+            b3: bang muc doi da xep giam dan theo pae_38.
+            thu_muc: thu muc dich de luu tep PNG.
+        Tra ve:
+            Duong dan Path toi tep h4_vuot_ky_vong_doi.png.
+        """
         fig = Figure(figsize=(9.5, 6.2))
         ax = fig.add_subplot(111)
 
