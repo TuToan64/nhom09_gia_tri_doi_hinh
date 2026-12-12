@@ -300,3 +300,4 @@ def ve_bieu_do(df: pd.DataFrame, thu_muc_ra: str | Path) -> list[Path]:
     mo_hinh_poisson = MoHinhPoisson(int(cau_hinh["phan_tich"]["so_ban_toi_da"]))
     phan_tich = PhanTichGiaTri(bo_tong_hop, mo_hinh_poisson, cau_hinh)
     return VeBieuDo(phan_tich).ve(df, thu_muc_ra)
+Adding code documentation to script files
