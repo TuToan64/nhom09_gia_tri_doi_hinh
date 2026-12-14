@@ -1,4 +1,4 @@
-"""Ve 4 bieu do phan tich gia tri doi hinh bang matplotlib.figure.Figure."""
+"""Vẽ 4 biểu đồ phân tích giá trị đội hình bằng matplotlib.figure.Figure."""
 
 from __future__ import annotations
 
@@ -15,37 +15,39 @@ from .phan_tich import MoHinhPoisson, PhanTichGiaTri, TongHop
 
 
 class VeBieuDo:
-    """Ve va luu 4 bieu do phan tich bang matplotlib.figure.Figure."""
+    """Vẽ và lưu 4 biểu đồ phân tích bằng matplotlib.figure.Figure."""
 
     def __init__(self, phan_tich: PhanTichGiaTri) -> None:
-        """Khoi tao VeBieuDo voi doi tuong PhanTichGiaTri.
+        """Khởi tạo VeBieuDo với đối tượng PhanTichGiaTri.
 
-        Tham so:
-            phan_tich: doi tuong PhanTichGiaTri da khoi tao.
+        Tham số:
+            phan_tich: đối tượng PhanTichGiaTri đã khởi tạo.
         """
         self.phan_tich = phan_tich
 
     def _luu_hinh(self, fig: Figure, duong_dan: Path) -> Path:
-        """Gan FigureCanvasAgg va luu doi tuong Figure ra tep PNG.
+        """Gắn FigureCanvasAgg và lưu đối tượng Figure ra tệp PNG.
 
-        Tham so:
-            fig: doi tuong matplotlib.figure.Figure da ve xong.
-            duong_dan: duong dan tep PNG dau ra.
-        Tra ve:
-            Duong dan Path toi tep hinh da luu.
+        Tham số:
+            fig: đối tượng matplotlib.figure.Figure đã vẽ xong.
+            duong_dan: đường dẫn tệp PNG đầu ra.
+
+        Trả về:
+            Đường dẫn Path tới tệp hình đã lưu.
         """
         FigureCanvasAgg(fig)
         fig.savefig(duong_dan, dpi=150, bbox_inches="tight")
         return duong_dan
 
     def _ve_muc_tran(self, b2: pd.DataFrame, thu_muc: Path) -> Path:
-        """Ve h1: cot chong 100% ty le ket qua thuc te kem cham du bao Poisson.
+        """Vẽ h1: cột chồng 100% tỷ lệ kết quả thực tế kèm chấm tỷ lệ theo mô hình Poisson.
 
-        Tham so:
-            b2: bang tong hop muc tran theo nhom_d.
-            thu_muc: thu muc dich de luu tep PNG.
-        Tra ve:
-            Duong dan Path toi tep h1_ket_qua_theo_chenh_lech.png.
+        Tham số:
+            b2: bảng tổng hợp mức trận theo nhom_d.
+            thu_muc: thư mục đích để lưu tệp PNG.
+
+        Trả về:
+            Đường dẫn Path tới tệp h1_ket_qua_theo_chenh_lech.png.
         """
         fig = Figure(figsize=(9.5, 5.5))
         ax = fig.add_subplot(111)
@@ -67,7 +69,7 @@ class VeBieuDo:
             color="#E63946",
         )
 
-        # Cham Poisson minh hoa ranh gioi P(Nha thang) va P(Nha thang + Hoa)
+        # Chấm Poisson minh hoạ ranh giới P(Nhà thắng) và P(Nhà thắng + Hoà)
         co_poisson = b2["t_poisson"].notna() & b2["h_poisson"].notna()
         if co_poisson.any():
             x_p = x[co_poisson.to_numpy()]
@@ -113,14 +115,15 @@ class VeBieuDo:
         spearman_trung_vi: float | None,
         thu_muc: Path,
     ) -> Path:
-        """Ve h2: ban do nhiet he so tuong quan Spearman cho 5 giai x 5 mua.
+        """Vẽ h2: bản đồ nhiệt hệ số tương quan Spearman cho 5 giải x 5 mùa.
 
-        Tham so:
-            b4: bang cheo Spearman (index=giai, columns=mua).
-            spearman_trung_vi: trung vi he so Spearman lay tu PhanTichGiaTri.
-            thu_muc: thu muc dich de luu tep PNG.
-        Tra ve:
-            Duong dan Path toi tep h2_spearman_giai_mua.png.
+        Tham số:
+            b4: bảng chéo Spearman (index=giai, columns=mua).
+            spearman_trung_vi: trung vị hệ số Spearman lấy từ PhanTichGiaTri.
+            thu_muc: thư mục đích để lưu tệp PNG.
+
+        Trả về:
+            Đường dẫn Path tới tệp h2_spearman_giai_mua.png.
         """
         fig = Figure(figsize=(8.5, 5.2))
         ax = fig.add_subplot(111)
@@ -163,14 +166,15 @@ class VeBieuDo:
         pearson_ln_r: float | None,
         thu_muc: Path,
     ) -> Path:
-        """Ve h3: bieu do phan tan ln_r va diem_moi_tran phan mau theo giai dau.
+        """Vẽ h3: biểu đồ phân tán ln_r và diem_moi_tran, phân màu theo giải đấu.
 
-        Tham so:
-            b1: bang xep hang doi-mua co cot ln_r va diem_moi_tran.
-            pearson_ln_r: he so tuong quan Pearson lay tu PhanTichGiaTri.
-            thu_muc: thu muc dich de luu tep PNG.
-        Tra ve:
-            Duong dan Path toi tep h3_gia_tri_tuong_doi_diem.png.
+        Tham số:
+            b1: bảng xếp hạng đội-mùa có cột ln_r và diem_moi_tran.
+            pearson_ln_r: hệ số tương quan Pearson lấy từ PhanTichGiaTri.
+            thu_muc: thư mục đích để lưu tệp PNG.
+
+        Trả về:
+            Đường dẫn Path tới tệp h3_gia_tri_tuong_doi_diem.png.
         """
         fig = Figure(figsize=(8.5, 5.5))
         ax = fig.add_subplot(111)
@@ -205,13 +209,14 @@ class VeBieuDo:
         return self._luu_hinh(fig, thu_muc / "h3_gia_tri_tuong_doi_diem.png")
 
     def _ve_muc_doi(self, b3: pd.DataFrame, thu_muc: Path) -> Path:
-        """Ve h4: PAE_38 cho top/bottom doi tach theo phan hieu so va phan bo ban.
+        """Vẽ h4: PAE_38 cho các đội đầu và cuối bảng, tách theo phần hiệu số và phần phân bổ bàn.
 
-        Tham so:
-            b3: bang muc doi da xep giam dan theo pae_38.
-            thu_muc: thu muc dich de luu tep PNG.
-        Tra ve:
-            Duong dan Path toi tep h4_vuot_ky_vong_doi.png.
+        Tham số:
+            b3: bảng mức đội đã xếp giảm dần theo pae_38.
+            thu_muc: thư mục đích để lưu tệp PNG.
+
+        Trả về:
+            Đường dẫn Path tới tệp h4_vuot_ky_vong_doi.png.
         """
         fig = Figure(figsize=(9.5, 6.2))
         ax = fig.add_subplot(111)
@@ -249,16 +254,18 @@ class VeBieuDo:
         return self._luu_hinh(fig, thu_muc / "h4_vuot_ky_vong_doi.png")
 
     def ve(self, df: pd.DataFrame, thu_muc_ra: str | Path) -> list[Path]:
-        """Ve du 4 bieu do phan tich va luu vao thu_muc_ra.
+        """Vẽ đủ 4 biểu đồ phân tích và lưu vào thu_muc_ra.
 
-        Tham so:
-            df: bang cau_thu_tran gom 13 cot chuan.
-            thu_muc_ra: thu muc dich de luu 4 tep PNG.
-        Tra ve:
-            Danh sach 4 duong dan Path toi cac tep hinh da luu.
-        Ngoai le:
-            BangRongError: khi df rong.
-            ThieuCotError: khi df thieu cot bat buoc.
+        Tham số:
+            df: bảng cau_thu_tran gồm 13 cột chuẩn.
+            thu_muc_ra: thư mục đích để lưu 4 tệp PNG.
+
+        Trả về:
+            Danh sách 4 đường dẫn Path tới các tệp hình đã lưu.
+
+        Ngoại lệ:
+            BangRongError: khi df rỗng.
+            ThieuCotError: khi df thiếu cột bắt buộc.
         """
         if df is None or df.empty:
             raise BangRongError("Khong the ve bieu do tu bang du lieu rong.")
@@ -283,21 +290,22 @@ class VeBieuDo:
 
 
 def ve_bieu_do(df: pd.DataFrame, thu_muc_ra: str | Path) -> list[Path]:
-    """Ham cong khai ve 4 bieu do va luu vao thu_muc_ra.
+    """Hàm công khai vẽ 4 biểu đồ và lưu vào thu_muc_ra.
 
-    Tham so:
-        df: bang cau_thu_tran gom 13 cot chuan.
-        thu_muc_ra: thu muc dich de luu cac tep PNG.
-    Tra ve:
-        Danh sach 4 duong dan Path toi cac tep hinh da luu.
-    Ngoai le:
-        BangRongError: khi df rong.
-        ThieuCotError: khi df thieu cot bat buoc.
-        CauHinhSaiError: khi cau_hinh.yaml thieu khoa bat buoc.
+    Tham số:
+        df: bảng cau_thu_tran gồm 13 cột chuẩn.
+        thu_muc_ra: thư mục đích để lưu các tệp PNG.
+
+    Trả về:
+        Danh sách 4 đường dẫn Path tới các tệp hình đã lưu.
+
+    Ngoại lệ:
+        BangRongError: khi df rỗng.
+        ThieuCotError: khi df thiếu cột bắt buộc.
+        CauHinhSaiError: khi cau_hinh.yaml thiếu khóa bắt buộc.
     """
     cau_hinh = CauHinh.tu_tep()
     bo_tong_hop = TongHop(cau_hinh)
     mo_hinh_poisson = MoHinhPoisson(int(cau_hinh["phan_tich"]["so_ban_toi_da"]))
     phan_tich = PhanTichGiaTri(bo_tong_hop, mo_hinh_poisson, cau_hinh)
     return VeBieuDo(phan_tich).ve(df, thu_muc_ra)
-Adding code documentation to script files

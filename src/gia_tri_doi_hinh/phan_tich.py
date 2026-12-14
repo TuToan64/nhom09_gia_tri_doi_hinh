@@ -1,4 +1,4 @@
-"""Tong hop, mo hinh Poisson va phan tich gia tri doi hinh."""
+"""Tổng hợp, mô hình Poisson và phân tích giá trị đội hình."""
 
 from __future__ import annotations
 
@@ -29,13 +29,14 @@ COT_BAT_BUOC: tuple[str, ...] = (
 
 
 def _chuyen_kieu_python(gia_tri: Any, so_chu_so: int = 4) -> Any:
-    """Chuyen de quy gia tri numpy/pandas ve kieu thuan Python; NaN tra ve None.
+    """Chuyển đệ quy giá trị numpy/pandas về kiểu thuần Python; NaN trả về None.
 
-    Tham so:
-        gia_tri: doi tuong can chuyen doi (dict, list, tuple hoac gia tri don).
-        so_chu_so: so chu so thap phan lam tron doi voi so thuc.
-    Tra ve:
-        Gia tri tuong ung thuoc kieu thuan Python (int, float, str, bool hoac None).
+    Tham số:
+        gia_tri: đối tượng cần chuyển đổi (dict, list, tuple hoặc giá trị đơn).
+        so_chu_so: số chữ số thập phân làm tròn đối với số thực.
+
+    Trả về:
+        Giá trị tương ứng thuộc kiểu thuần Python (int, float, str, bool hoặc None).
     """
     if isinstance(gia_tri, dict):
         return {str(k): _chuyen_kieu_python(v, so_chu_so) for k, v in gia_tri.items()}
@@ -55,14 +56,15 @@ def _chuyen_kieu_python(gia_tri: Any, so_chu_so: int = 4) -> Any:
 
 
 def _kiem_tra_bang(df: pd.DataFrame, cot_can: tuple[str, ...] | list[str]) -> None:
-    """Kiem tra DataFrame dau vao khong rong va co du cac cot bat buoc.
+    """Kiểm tra DataFrame đầu vào không rỗng và có đủ các cột bắt buộc.
 
-    Tham so:
-        df: bang du lieu can kiem tra.
-        cot_can: danh sach ten cot bat buoc phai co trong df.
-    Ngoai le:
-        BangRongError: khi df la None hoac khong co dong nao.
-        ThieuCotError: khi df thieu it nhat mot cot trong cot_can.
+    Tham số:
+        df: bảng dữ liệu cần kiểm tra.
+        cot_can: danh sách tên cột bắt buộc phải có trong df.
+
+    Ngoại lệ:
+        BangRongError: khi df là None hoặc không có dòng nào.
+        ThieuCotError: khi df thiếu ít nhất một cột trong cot_can.
     """
     if df is None or df.empty:
         raise BangRongError("Bang du lieu dau vao rong.")
@@ -72,15 +74,16 @@ def _kiem_tra_bang(df: pd.DataFrame, cot_can: tuple[str, ...] | list[str]) -> No
 
 
 class MoHinhPoisson:
-    """Mo hinh Poisson hai chieu doc lap tinh xac suat ket qua, ky vong va phuong sai diem."""
+    """Mô hình Poisson hai chiều độc lập tính xác suất kết quả, kỳ vọng và phương sai điểm."""
 
     def __init__(self, so_ban_toi_da: int) -> None:
-        """Khoi tao mo hinh Poisson voi nguong cong xac suat so_ban_toi_da.
+        """Khởi tạo mô hình Poisson với ngưỡng cộng xác suất so_ban_toi_da.
 
-        Tham so:
-            so_ban_toi_da: so ban toi da cua moi doi khi tinh tong xac suat.
-        Ngoai le:
-            ValueError: khi so_ban_toi_da am.
+        Tham số:
+            so_ban_toi_da: số bàn tối đa của mỗi đội khi tính tổng xác suất.
+
+        Ngoại lệ:
+            ValueError: khi so_ban_toi_da âm.
         """
         if so_ban_toi_da < 0:
             raise ValueError("so_ban_toi_da phai lon hon hoac bang 0.")
@@ -88,15 +91,17 @@ class MoHinhPoisson:
 
     @staticmethod
     def pmf(k: int, lam: float) -> float:
-        """Tinh ham khoi xac suat Poisson P(X = k) voi tham so lam.
+        """Tính hàm khối xác suất Poisson P(X = k) với tham số lam.
 
-        Tham so:
-            k: so ban thang (so nguyen khong am).
-            lam: ky vong so ban thang.
-        Tra ve:
-            Xac suat P(X = k).
-        Ngoai le:
-            ValueError: khi k < 0 hoac lam < 0.
+        Tham số:
+            k: số bàn thắng (số nguyên không âm).
+            lam: kỳ vọng số bàn thắng.
+
+        Trả về:
+            Xác suất P(X = k).
+
+        Ngoại lệ:
+            ValueError: khi k < 0 hoặc lam < 0.
         """
         if k < 0:
             raise ValueError("k phai lon hon hoac bang 0.")
@@ -107,15 +112,17 @@ class MoHinhPoisson:
         return math.exp(-lam) * (lam**k) / math.factorial(k)
 
     def xac_suat_ket_qua(self, lam_a: float, lam_b: float) -> tuple[float, float, float]:
-        """Tinh xac suat (thang, hoa, bai) cua doi A khi ghi trung binh lam_a, thung lam_b.
+        """Tính xác suất (thắng, hoà, bại) của đội A khi ghi trung bình lam_a, thủng lam_b.
 
-        Tham so:
-            lam_a: ky vong ban thang cua doi A.
-            lam_b: ky vong ban thang cua doi B.
-        Tra ve:
-            Bo ba (P_thang, P_hoa, P_bai) cong den so_ban_toi_da ban.
-        Ngoai le:
-            ValueError: khi lam_a hoac lam_b am.
+        Tham số:
+            lam_a: kỳ vọng bàn thắng của đội A.
+            lam_b: kỳ vọng bàn thắng của đội B.
+
+        Trả về:
+            Bộ ba (P_thang, P_hoa, P_bai) cộng đến so_ban_toi_da bàn.
+
+        Ngoại lệ:
+            ValueError: khi lam_a hoặc lam_b âm.
         """
         p_a = [self.pmf(i, lam_a) for i in range(self.so_ban_toi_da + 1)]
         p_b = [self.pmf(j, lam_b) for j in range(self.so_ban_toi_da + 1)]
@@ -135,29 +142,33 @@ class MoHinhPoisson:
         return thang, hoa, bai
 
     def diem_ky_vong(self, lam_a: float, lam_b: float) -> float:
-        """Tinh diem ky vong E[D] = 3*P(T) + P(H) cua doi A.
+        """Tính điểm kỳ vọng E[D] = 3*P(T) + P(H) của đội A.
 
-        Tham so:
-            lam_a: ky vong ban thang cua doi A.
-            lam_b: ky vong ban thang cua doi B.
-        Tra ve:
-            Diem ky vong mot tran cua doi A.
-        Ngoai le:
-            ValueError: khi lam_a hoac lam_b am.
+        Tham số:
+            lam_a: kỳ vọng bàn thắng của đội A.
+            lam_b: kỳ vọng bàn thắng của đội B.
+
+        Trả về:
+            Điểm kỳ vọng một trận của đội A.
+
+        Ngoại lệ:
+            ValueError: khi lam_a hoặc lam_b âm.
         """
         thang, hoa, _ = self.xac_suat_ket_qua(lam_a, lam_b)
         return 3.0 * thang + hoa
 
     def phuong_sai_diem(self, lam_a: float, lam_b: float) -> float:
-        """Tinh phuong sai diem Var(D) = E[D^2] - (E[D])^2 cua doi A.
+        """Tính phương sai điểm Var(D) = E[D^2] - (E[D])^2 của đội A.
 
-        Tham so:
-            lam_a: ky vong ban thang cua doi A.
-            lam_b: ky vong ban thang cua doi B.
-        Tra ve:
-            Phuong sai diem mot tran cua doi A.
-        Ngoai le:
-            ValueError: khi lam_a hoac lam_b am.
+        Tham số:
+            lam_a: kỳ vọng bàn thắng của đội A.
+            lam_b: kỳ vọng bàn thắng của đội B.
+
+        Trả về:
+            Phương sai điểm một trận của đội A.
+
+        Ngoại lệ:
+            ValueError: khi lam_a hoặc lam_b âm.
         """
         thang, hoa, _ = self.xac_suat_ket_qua(lam_a, lam_b)
         ky_vong = 3.0 * thang + hoa
@@ -166,15 +177,16 @@ class MoHinhPoisson:
 
 
 class TongHop:
-    """Tinh gia tri tren san theo luot doi-tran, diem so va bang xep hang doi-mua."""
+    """Tính giá trị trên sân theo lượt đội-trận, điểm số và bảng xếp hạng đội-mùa."""
 
     def __init__(self, cau_hinh: CauHinh) -> None:
-        """Khoi tao TongHop tu doi tuong CauHinh.
+        """Khởi tạo TongHop từ đối tượng CauHinh.
 
-        Tham so:
-            cau_hinh: doi tuong CauHinh doc tu cau_hinh.yaml.
-        Ngoai le:
-            CauHinhSaiError: khi thieu khoa trong cau_hinh.yaml.
+        Tham số:
+            cau_hinh: đối tượng CauHinh đọc từ cau_hinh.yaml.
+
+        Ngoại lệ:
+            CauHinhSaiError: khi thiếu khóa trong cau_hinh.yaml.
         """
         self.cau_hinh = cau_hinh
         muc_pt = cau_hinh["phan_tich"]
@@ -186,15 +198,17 @@ class TongHop:
         self.so_luot_bi_loai: int = 0
 
     def tinh_luot_doi_tran(self, df: pd.DataFrame) -> pd.DataFrame:
-        """Gop tu muc cau thu-tran len muc luot doi-tran kem gia tri tren san, d va nhom_d.
+        """Gộp từ mức cầu thủ-trận lên mức lượt đội-trận kèm giá trị trên sân, d và nhom_d.
 
-        Tham so:
-            df: bang cau_thu_tran gom 13 cot chuan.
-        Tra ve:
-            DataFrame muc luot doi-tran co them gia_tri_tren_san, diem, d va nhom_d.
-        Ngoai le:
-            BangRongError: khi df rong.
-            ThieuCotError: khi df thieu cot bat buoc.
+        Tham số:
+            df: bảng cau_thu_tran gồm 13 cột chuẩn.
+
+        Trả về:
+            DataFrame mức lượt đội-trận có thêm gia_tri_tren_san, diem, d và nhom_d.
+
+        Ngoại lệ:
+            BangRongError: khi df rỗng.
+            ThieuCotError: khi df thiếu cột bắt buộc.
         """
         _kiem_tra_bang(df, COT_BAT_BUOC)
 
@@ -229,7 +243,7 @@ class TongHop:
             np.nan,
         )
 
-        # Ghep gia tri doi thu trong cung ma_tran de tinh d = ln(V_doi / V_doi_thu)
+        # Ghép giá trị đối thủ trong cùng ma_tran để tính d = ln(V_doi / V_doi_thu)
         doi_thu = luot[["ma_tran", "club_id", "gia_tri_tren_san"]].rename(
             columns={"club_id": "doi_thu_id", "gia_tri_tren_san": "gia_tri_doi_thu"}
         )
@@ -272,16 +286,19 @@ class TongHop:
         return luot.drop(columns=["tong_phut", "tong_tich"])
 
     def tong_hop(self, df: pd.DataFrame, theo: list[str]) -> pd.DataFrame:
-        """Tong hop du lieu theo cac cot trong danh sach `theo`.
+        """Tổng hợp dữ liệu theo các cột trong danh sách `theo`.
 
-        Tham so:
-            df: bang cau_thu_tran gom 13 cot chuan.
-            theo: danh sach ten cot dung de nhom; ["giai", "mua", "club_id"] tra ve bang b1.
-        Tra ve:
-            DataFrame da tong hop; co them r, ln_r, thu_hang, hang_gia_tri, vuot_hang khi nhom theo doi-mua.
-        Ngoai le:
-            BangRongError: khi df rong.
-            ThieuCotError: khi `theo` rong hoac df thieu cot bat buoc.
+        Tham số:
+            df: bảng cau_thu_tran gồm 13 cột chuẩn.
+            theo: danh sách tên cột dùng để nhóm; ["giai", "mua", "club_id"] trả về bảng b1.
+
+        Trả về:
+            DataFrame đã tổng hợp; có thêm r, ln_r, thu_hang, hang_gia_tri, vuot_hang khi nhóm
+            theo đội-mùa.
+
+        Ngoại lệ:
+            BangRongError: khi df rỗng.
+            ThieuCotError: khi `theo` rỗng hoặc df thiếu cột bắt buộc.
         """
         if not theo:
             raise ThieuCotError("Danh sach cot nhom `theo` khong duoc rong.")
@@ -342,7 +359,7 @@ class TongHop:
 
 
 class PhanTichGiaTri:
-    """Phan tich 3 muc cau hoi (tran, mua, doi) va sinh bang b2, b3, b4."""
+    """Phân tích 3 mức câu hỏi (trận, mùa, đội) và sinh bảng b2, b3, b4."""
 
     def __init__(
         self,
@@ -350,14 +367,15 @@ class PhanTichGiaTri:
         mo_hinh_poisson: MoHinhPoisson,
         cau_hinh: CauHinh,
     ) -> None:
-        """Khoi tao PhanTichGiaTri voi TongHop, MoHinhPoisson va CauHinh.
+        """Khởi tạo PhanTichGiaTri với TongHop, MoHinhPoisson và CauHinh.
 
-        Tham so:
-            bo_tong_hop: doi tuong TongHop.
-            mo_hinh_poisson: doi tuong MoHinhPoisson.
-            cau_hinh: doi tuong CauHinh.
-        Ngoai le:
-            CauHinhSaiError: khi thieu khoa trong cau_hinh.yaml.
+        Tham số:
+            bo_tong_hop: đối tượng TongHop.
+            mo_hinh_poisson: đối tượng MoHinhPoisson.
+            cau_hinh: đối tượng CauHinh.
+
+        Ngoại lệ:
+            CauHinhSaiError: khi thiếu khóa trong cau_hinh.yaml.
         """
         self.bo_tong_hop = bo_tong_hop
         self.mo_hinh_poisson = mo_hinh_poisson
@@ -373,15 +391,17 @@ class PhanTichGiaTri:
         }
 
     def tao_bang_tran_hop_le(self, df: pd.DataFrame) -> pd.DataFrame:
-        """Tao bang muc tran (1 dong/tran), loai tran xu thang va tran co V <= 0 hoac trong.
+        """Tạo bảng mức trận (1 dòng/trận), loại trận xử thắng và trận có V <= 0 hoặc trống.
 
-        Tham so:
-            df: bang cau_thu_tran gom 13 cot chuan.
-        Tra ve:
-            DataFrame muc tran voi ti_le_gia_tri, d, nhom_d, ket_qua_nha va ket_qua_dat_hon.
-        Ngoai le:
-            BangRongError: khi df rong.
-            ThieuCotError: khi df thieu cot bat buoc.
+        Tham số:
+            df: bảng cau_thu_tran gồm 13 cột chuẩn.
+
+        Trả về:
+            DataFrame mức trận với ti_le_gia_tri, d, nhom_d, ket_qua_nha và ket_qua_dat_hon.
+
+        Ngoại lệ:
+            BangRongError: khi df rỗng.
+            ThieuCotError: khi df thiếu cột bắt buộc.
         """
         luot = self.bo_tong_hop.tinh_luot_doi_tran(df)
         luot_hop_le = luot[
@@ -397,7 +417,7 @@ class PhanTichGiaTri:
             suffixes=("_nha", "_khach"),
             how="inner",
         )
-        # Loai cac tran ma V_nha <= 0 hoac V_khach <= 0 (tranh np.inf)
+        # Loại các trận mà V_nha <= 0 hoặc V_khach <= 0 (tránh np.inf)
         tran = tran[
             (tran["gia_tri_tren_san_nha"] > 0) & (tran["gia_tri_tren_san_khach"] > 0)
         ].copy()
@@ -441,15 +461,17 @@ class PhanTichGiaTri:
         return tran
 
     def bang_muc_tran(self, df: pd.DataFrame) -> pd.DataFrame:
-        """Tra ve bang b2: ty le that va du bao Poisson theo nhom_d.
+        """Trả về bảng b2: tỷ lệ thực tế và tỷ lệ tính theo mô hình Poisson theo nhom_d.
 
-        Tham so:
-            df: bang cau_thu_tran gom 13 cot chuan.
-        Tra ve:
-            DataFrame b2 gom ty le nha thang/hoa/khach thang va cac cot Poisson minh hoa.
-        Ngoai le:
-            BangRongError: khi df rong.
-            ThieuCotError: khi df thieu cot bat buoc.
+        Tham số:
+            df: bảng cau_thu_tran gồm 13 cột chuẩn.
+
+        Trả về:
+            DataFrame b2 gồm tỷ lệ nhà thắng/hoà/khách thắng và các cột Poisson minh hoạ.
+
+        Ngoại lệ:
+            BangRongError: khi df rỗng.
+            ThieuCotError: khi df thiếu cột bắt buộc.
         """
         tran = self.tao_bang_tran_hop_le(df)
         if tran.empty:
@@ -514,15 +536,17 @@ class PhanTichGiaTri:
         return b2
 
     def bang_spearman(self, df: pd.DataFrame) -> pd.DataFrame:
-        """Tra ve bang b4: ma tran he so tuong quan Spearman (5 giai x 5 mua).
+        """Trả về bảng b4: ma trận hệ số tương quan Spearman (5 giải x 5 mùa).
 
-        Tham so:
-            df: bang cau_thu_tran gom 13 cot chuan.
-        Tra ve:
-            DataFrame dang bang cheo (index=giai, columns=mua) chua he so Spearman.
-        Ngoai le:
-            BangRongError: khi df rong.
-            ThieuCotError: khi df thieu cot bat buoc.
+        Tham số:
+            df: bảng cau_thu_tran gồm 13 cột chuẩn.
+
+        Trả về:
+            DataFrame dạng bảng chéo (index=giai, columns=mua) chứa hệ số Spearman.
+
+        Ngoại lệ:
+            BangRongError: khi df rỗng.
+            ThieuCotError: khi df thiếu cột bắt buộc.
         """
         b1 = self.bo_tong_hop.tong_hop(df, ["giai", "mua", "club_id"])
         dong: list[dict[str, Any]] = []
@@ -540,21 +564,23 @@ class PhanTichGiaTri:
         return bang_dai.pivot(index="giai", columns="mua", values="spearman")
 
     def bang_muc_doi(self, df: pd.DataFrame, loc_so_mua: bool = True) -> pd.DataFrame:
-        """Tra ve bang b3: diem vuot ky vong (PAE, PAE_38), phan tach hieu so va dao dong.
+        """Trả về bảng b3: điểm vượt kỳ vọng (PAE, PAE_38), phân tách hiệu số và dao động.
 
-        Tham so:
-            df: bang cau_thu_tran gom 13 cot chuan.
-            loc_so_mua: True thi loc cac doi co so_mua >= so_mua_toi_thieu; False thi giu tat ca.
-        Tra ve:
-            DataFrame b3 xep giam dan theo pae_38.
-        Ngoai le:
-            BangRongError: khi df rong.
-            ThieuCotError: khi df thieu cot bat buoc.
+        Tham số:
+            df: bảng cau_thu_tran gồm 13 cột chuẩn.
+            loc_so_mua: True thì lọc các đội có so_mua >= so_mua_toi_thieu; False thì giữ tất cả.
+
+        Trả về:
+            DataFrame b3 xếp giảm dần theo pae_38.
+
+        Ngoại lệ:
+            BangRongError: khi df rỗng.
+            ThieuCotError: khi df thiếu cột bắt buộc.
         """
         luot = self.bo_tong_hop.tinh_luot_doi_tran(df)
         luot_hl = luot[(~luot["xu_thang"]) & luot["nhom_d"].notna()].copy()
 
-        # Bang tra nhom_d x san_nha -> xpts = diem trung binh thuc te cua o do (khong dung Poisson)
+        # Bảng tra nhom_d x san_nha -> xpts = điểm trung bình thực tế của ô đó (không dùng Poisson)
         bang_tra = (
             luot_hl.groupby(["nhom_d", "san_nha"], observed=True, as_index=False)["diem"]
             .mean()
@@ -562,7 +588,7 @@ class PhanTichGiaTri:
         )
         luot_hl = luot_hl.merge(bang_tra, on=["nhom_d", "san_nha"], how="left")
 
-        # Tinh xpts_bt va phuong sai diem theo tung (giai, mua, club_id) bang MoHinhPoisson
+        # Tính xpts_bt và phương sai điểm theo từng (giai, mua, club_id) bằng MoHinhPoisson
         luot_mua = luot_hl.groupby(["giai", "mua", "club_id"], as_index=False).agg(
             n_tran=("ma_tran", "count"),
             lam_ghi=("ban_thang", "mean"),
@@ -614,19 +640,21 @@ class PhanTichGiaTri:
         ).reset_index(drop=True)
 
     def tra_loi_cau_hoi(self, df: pd.DataFrame) -> dict[str, object]:
-        """Tra loi 3 muc cau hoi (tran, mua, doi) duoi dang dict phang kieu thuan Python.
+        """Trả lời 3 mức câu hỏi (trận, mùa, đội) dưới dạng dict phẳng kiểu thuần Python.
 
-        Tham so:
-            df: bang cau_thu_tran gom 13 cot chuan.
-        Tra ve:
-            Tu dien phang gom cac khoa tran_*, mua_*, doi_* voi gia tri int, float, str.
-        Ngoai le:
-            BangRongError: khi df rong.
-            ThieuCotError: khi df thieu cot bat buoc.
+        Tham số:
+            df: bảng cau_thu_tran gồm 13 cột chuẩn.
+
+        Trả về:
+            Từ điển phẳng gồm các khóa tran_*, mua_*, doi_* với giá trị int, float, str.
+
+        Ngoại lệ:
+            BangRongError: khi df rỗng.
+            ThieuCotError: khi df thiếu cột bắt buộc.
         """
         _kiem_tra_bang(df, COT_BAT_BUOC)
 
-        # 1. Muc tran
+        # 1. Mức trận
         tran = self.tao_bang_tran_hop_le(df)
         so_tran_hop_le = int(len(tran))
         if so_tran_hop_le > 0:
@@ -638,8 +666,8 @@ class PhanTichGiaTri:
             ty_le_hoa = np.nan
             ty_le_thua = np.nan
 
-        # 2. Muc mua: Spearman rieng tung giai-mua (tu bang_spearman), Pearson(ln_r, diem/tran),
-        #    ti le doi dat nhat vo dich va ti le top-4
+        # 2. Mức mùa: Spearman riêng từng giải-mùa (từ bang_spearman), Pearson(ln_r, diem/tran),
+        #    tỉ lệ đội đắt nhất vô địch và tỉ lệ top-4
         b1 = self.bo_tong_hop.tong_hop(df, ["giai", "mua", "club_id"])
         b4 = self.bang_spearman(df)
         ds_rho = b4.to_numpy(dtype=float).ravel()
@@ -670,7 +698,7 @@ class PhanTichGiaTri:
         ti_le_vo_dich = so_dat_nhat_vo_dich / so_giai_mua if so_giai_mua > 0 else np.nan
         ti_le_top4 = so_top4_trung / tong_top4_gt if tong_top4_gt > 0 else np.nan
 
-        # 3. Muc doi
+        # 3. Mức đội
         b3 = self.bang_muc_doi(df, loc_so_mua=True)
         if b3.empty:
             b3 = self.bang_muc_doi(df, loc_so_mua=False)
@@ -698,33 +726,37 @@ class PhanTichGiaTri:
 
 
 def tong_hop(df: pd.DataFrame, theo: list[str]) -> pd.DataFrame:
-    """Ham cong khai tong hop du lieu theo danh sach cot `theo`.
+    """Hàm công khai tổng hợp dữ liệu theo danh sách cột `theo`.
 
-    Tham so:
-        df: bang cau_thu_tran gom 13 cot chuan.
-        theo: danh sach ten cot dung de nhom.
-    Tra ve:
-        DataFrame da tong hop.
-    Ngoai le:
-        BangRongError: khi df rong.
-        ThieuCotError: khi `theo` rong hoac df thieu cot bat buoc.
-        CauHinhSaiError: khi cau_hinh.yaml thieu khoa bat buoc.
+    Tham số:
+        df: bảng cau_thu_tran gồm 13 cột chuẩn.
+        theo: danh sách tên cột dùng để nhóm.
+
+    Trả về:
+        DataFrame đã tổng hợp.
+
+    Ngoại lệ:
+        BangRongError: khi df rỗng.
+        ThieuCotError: khi `theo` rỗng hoặc df thiếu cột bắt buộc.
+        CauHinhSaiError: khi cau_hinh.yaml thiếu khóa bắt buộc.
     """
     cau_hinh = CauHinh.tu_tep()
     return TongHop(cau_hinh).tong_hop(df, theo)
 
 
 def tra_loi_cau_hoi(df: pd.DataFrame) -> dict[str, object]:
-    """Ham cong khai tra loi 3 muc cau hoi phan tich.
+    """Hàm công khai trả lời 3 mức câu hỏi phân tích.
 
-    Tham so:
-        df: bang cau_thu_tran gom 13 cot chuan.
-    Tra ve:
-        Tu dien phang chua cac chi so tran_*, mua_*, doi_*.
-    Ngoai le:
-        BangRongError: khi df rong.
-        ThieuCotError: khi df thieu cot bat buoc.
-        CauHinhSaiError: khi cau_hinh.yaml thieu khoa bat buoc.
+    Tham số:
+        df: bảng cau_thu_tran gồm 13 cột chuẩn.
+
+    Trả về:
+        Từ điển phẳng chứa các chỉ số tran_*, mua_*, doi_*.
+
+    Ngoại lệ:
+        BangRongError: khi df rỗng.
+        ThieuCotError: khi df thiếu cột bắt buộc.
+        CauHinhSaiError: khi cau_hinh.yaml thiếu khóa bắt buộc.
     """
     cau_hinh = CauHinh.tu_tep()
     bo_tong_hop = TongHop(cau_hinh)
