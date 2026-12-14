@@ -1,6 +1,18 @@
 nhom: "09"
-thanh_vien: ["25280047", "25280050", "25280065", "25280044"] #cung thu tu voi PHAN_CONG.md
+thanh_vien: ["25280047", "25280050", "25280065", "25280044"]  # cùng thứ tự với PHAN_CONG.md
 cau_hoi: "O 5 giai bong da lon nhat chau Au (2016/17-2020/21), doi co doi hinh dat hon co xep hang cao hon khong, va doi nao da tot nhat so voi gia tri doi hinh?"
+
+# Ghi nguyên vào khoá nguon_du_lieu của ket_qua/tom_tat.json
+nguon_du_lieu:
+  - ten: "openfootball - ket qua tran dau 5 giai x 5 mua"
+    loai: "txt"
+    duong_dan: "data/raw/openfootball"
+  - ten: "transfermarkt - cau thu ra san tung tran"
+    loai: "csv"
+    duong_dan: "data/raw/transfermarkt/appearances.csv"
+  - ten: "transfermarkt - dinh gia cau thu theo ngay"
+    loai: "csv"
+    duong_dan: "data/raw/transfermarkt/player_valuations.csv"
 
 seed: 20262
 
@@ -10,7 +22,7 @@ duong_dan:
   thu_muc_transfermarkt: data/raw/transfermarkt
   interim: data/interim
   processed: data/processed
-  # Tep trung gian do chay.py ghi ra giua cac giai doan
+  # Tệp trung gian do chay.py ghi ra giữa các giai đoạn
   tran_dau_tho: data/interim/tran_dau_tho.csv
   ra_san_tho: data/interim/ra_san_tho.csv
   dinh_gia_tho: data/interim/dinh_gia_tho.csv
@@ -18,12 +30,16 @@ duong_dan:
   cau_thu_tran: data/processed/cau_thu_tran.csv
   hinh: ket_qua/hinh
   bang: ket_qua/bang
+  bang_xep_hang: ket_qua/bang/b1_xep_hang_doi_mua.csv
+  bang_muc_tran: ket_qua/bang/b2_ket_qua_theo_ti_le_gia_tri.csv
+  bang_muc_doi: ket_qua/bang/b3_vuot_ky_vong_theo_doi.csv
+  bang_spearman: ket_qua/bang/b4_spearman_giai_mua.csv
   tom_tat: ket_qua/tom_tat.json
   nhat_ky: ket_qua/nhat_ky.log
 
 mua: ["2016-17", "2017-18", "2018-19", "2019-20", "2020-21"]
 
-# Ten tep tran dau: <giai>_<mua>.txt, vi du premier_league_2016-17.txt
+# Tên tệp trận đấu: <giai>_<mua>.txt, ví dụ premier_league_2016-17.txt
 giai:
   premier_league:
     ma_transfermarkt: GB1
@@ -45,29 +61,38 @@ transfermarkt:
   ra_san:
     tep: appearances.csv
     cot: [player_id, player_club_id, date, competition_id, minutes_played]
-    loc_pham_vi: true            # chi giu 5 giai va cac mua trong muc mua
+    loc_pham_vi: true            # chỉ giữ 5 giải và các mùa trong mục mua
+    # Mỗi mùa tính từ mua_bat_dau năm đầu đến mua_ket_thuc năm sau (dạng MM-DD).
+    # Các mùa nối tiếp nhau, nên trận cuối mùa 2019-20 đá sang tháng 7-8/2020 vì COVID
+    # vẫn nằm trong khoảng lọc.
+    mua_bat_dau: "07-01"
+    mua_ket_thuc: "06-30"
   dinh_gia:
     tep: player_valuations.csv
     cot: [player_id, date, market_value_in_eur]
   so_dong_moi_khoi: 200000
 
 lam_sach:
-  lech_ngay_toi_da: 1          # so ngay duoc lech khi ghep tran voi doi hinh ra san
-  gia_tri_khi_thieu_dinh_gia: 0     # da kiem do nhay: lay lan dinh gia dau mua cho cung ket qua
+  lech_ngay_toi_da: 1          # số ngày được lệch khi ghép trận với đội hình ra sân
+  gia_tri_khi_thieu_dinh_gia: 0     # đã thử lấy lần định giá đầu tiên trong mùa: kết quả chỉ lệch từ chữ số thập phân thứ tư
 
 phan_tich:
-  # Ti le gia tri tren san (doi nha / doi khach) dung de chia nhom tran
+  # Tỉ lệ giá trị trên sân (đội nhà / đội khách) dùng để chia nhóm trận
   moc_ti_le: [0.5, 0.8, 1.25, 2.0]
   nhan_nhom: ["Khach dat gap hon 2 lan", "Khach dat hon", "Ngang nhau", "Nha dat hon", "Nha dat gap hon 2 lan"]
   so_doi_hien_thi: 10
-  # Diem ky vong xPts: so nhom phan vi cua chenh lech gia tri d = ln(V_doi / V_doi_thu)
+  # Điểm kỳ vọng xPts: số nhóm phân vị của chênh lệch giá trị d = ln(V_doi / V_doi_thu)
   so_nhom_xpts: 10
-  # Muc doi: chi xep hang doi co it nhat so mua nay
+  # Mức đội: chỉ xếp hạng đội có ít nhất số mùa này
   so_mua_toi_thieu: 3
-  # Phan phoi Poisson: chi tinh so ban tu 0 den gia tri nay
+  # Phân phối Poisson: chỉ tính số bàn từ 0 đến giá trị này
   so_ban_toi_da: 10
+  # Giải-mùa dừng giữa chừng: các đội đá số trận khác nhau nên xếp hạng theo điểm mỗi trận
+  xep_hang_theo_diem_moi_tran:
+    - giai: ligue_1
+      mua: "2019-20"
 
-# Ket qua chinh thuc khac voi openfootball (tran xu thang). Nguon: quyet dinh ky luat LFP 04/05/2017.
+# Kết quả chính thức khác với openfootball (trận xử thắng). Nguồn: quyết định kỷ luật LFP 04/05/2017.
 sua_ket_qua:
   - giai: ligue_1
     mua: "2016-17"
@@ -106,7 +131,7 @@ sha256:
   transfermarkt/appearances.csv: c4ba5327f9005e4a9914c0f78c3b07132ef2cf1a4babda379bbf54ffd207ebec
   transfermarkt/player_valuations.csv: 9caf4ff707905f71463a04253c5ac640b3ff9575e07912fd7c50365697efa47d
 
-# Quy tac chuan hoa danh muc: moi cach viet ten doi trong openfootball -> club_id cua Transfermarkt
+# Quy tắc chuẩn hoá danh mục: mỗi cách viết tên đội trong openfootball -> club_id của Transfermarkt
 chuan_hoa_ten_doi:
   premier_league:
     "AFC Bournemouth": 989
@@ -285,7 +310,7 @@ chuan_hoa_ten_doi:
     "Stade de Reims": 1421
     "Toulouse FC": 415
 
-# Ten hien thi tren bieu do, theo club_id
+# Tên hiển thị trên biểu đồ, theo club_id
 ten_doi:
   3: "1.FC Köln"
   4: "1.FC Nuremberg"
