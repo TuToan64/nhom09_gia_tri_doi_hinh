@@ -1,4 +1,4 @@
-"""Doc cau_hinh.yaml va kiem tra cac khoa bat buoc."""
+"""Đọc cau_hinh.yaml và kiểm tra các khóa bắt buộc."""
 
 from pathlib import Path
 from typing import Any
@@ -9,9 +9,11 @@ from .lop_co_so import CauHinhSaiError, ThieuTepError
 
 
 class CauHinh:
-    """Cau hinh cua du an, doc tu cau_hinh.yaml.
-    Doc bang cu phap cau_hinh[khoa], giong mot tu dien."""
-    # Khoa bat buoc o cap ngoai cung va kieu gia tri cua khoa do
+    """Cấu hình của dự án, đọc từ cau_hinh.yaml.
+
+    Đọc bằng cú pháp cau_hinh[khoa], giống một từ điển.
+    """
+    # Khóa bắt buộc ở cấp ngoài cùng và kiểu giá trị của khóa đó.
     KHOA_BAT_BUOC = {
         "nhom": str,
         "thanh_vien": list,
@@ -30,31 +32,35 @@ class CauHinh:
         "ten_doi": dict,
     }
 
-    # chay.py doi gia tri nay khi nhan tham so --cau-hinh khac mac dinh
+    # chay.py đổi giá trị này khi nhận tham số --cau-hinh khác mặc định.
     duong_dan_mac_dinh = Path("cau_hinh.yaml")
 
     def __init__(self, du_lieu: dict[str, Any]) -> None:
-        """Nhan noi dung cau hinh da doc va kiem tra ngay.
-        Tham so:
-            du_lieu: tu dien doc tu cau_hinh.yaml.
-        Ngoai le:
-            CauHinhSaiError: khi thieu khoa bat buoc hoac khoa sai kieu.
+        """Nhận nội dung cấu hình đã đọc và kiểm tra ngay.
+
+        Tham số:
+            du_lieu: từ điển đọc từ cau_hinh.yaml.
+
+        Ngoại lệ:
+            CauHinhSaiError: khi thiếu khóa bắt buộc hoặc khóa sai kiểu.
         """
         self._du_lieu = du_lieu
         self.kiem_tra()
 
     @classmethod
     def tu_tep(cls, duong_dan: str | Path | None = None) -> "CauHinh":
-        """Doc cau hinh tu cau_hinh.yaml.
-        Tham so:
-            duong_dan: duong dan toi cau_hinh.yaml; bo trong thi dung
-duong_dan_mac_dinh.
-        Tra ve:
-            Doi tuong CauHinh da kiem tra.
-        Ngoai le:
-            ThieuTepError: khi khong co tep.
-            CauHinhSaiError: khi tep sai cu phap YAML, rong, thieu khoa
-hoac khoa sai kieu."""
+        """Đọc cấu hình từ cau_hinh.yaml.
+
+        Tham số:
+            duong_dan: đường dẫn tới cau_hinh.yaml; bỏ trống thì dùng duong_dan_mac_dinh.
+
+        Trả về:
+            Đối tượng CauHinh đã kiểm tra.
+
+        Ngoại lệ:
+            ThieuTepError: khi không có tệp.
+            CauHinhSaiError: khi tệp sai cú pháp YAML, rỗng, thiếu khóa hoặc khóa sai kiểu.
+        """
         duong_dan = Path(duong_dan or cls.duong_dan_mac_dinh)
         if not duong_dan.is_file():
             raise ThieuTepError(f"Khong tim thay tep cau hinh {duong_dan}")
@@ -68,9 +74,10 @@ hoac khoa sai kieu."""
         return cls(du_lieu)
 
     def kiem_tra(self) -> None:
-        """Kiem tra cau hinh co du cac khoa trong KHOA_BAT_BUOC va moi khoa dung kieu.
-        Ngoai le:
-            CauHinhSaiError: khi thieu khoa hoac khoa sai kieu, thong bao ghi ro khoa nao.
+        """Kiểm tra cấu hình có đủ các khóa trong KHOA_BAT_BUOC và mọi khóa đúng kiểu.
+
+        Ngoại lệ:
+            CauHinhSaiError: khi thiếu khóa hoặc khóa sai kiểu, thông báo ghi rõ khóa nào.
         """
         thieu = [khoa for khoa in self.KHOA_BAT_BUOC if khoa not in self._du_lieu]
         if thieu:
@@ -84,13 +91,16 @@ hoac khoa sai kieu."""
             raise CauHinhSaiError(f"cau_hinh.yaml sai kieu: {'; '.join(sai_kieu)}")
 
     def __getitem__(self, khoa: str) -> Any:
-        """Lay gia tri cua mot khoa cap ngoai cung, vi du: cau_hinh["mua"].
-        Tham so:
-            khoa: ten khoa trong cau_hinh.yaml.
-        Tra ve:
-            Gia tri cua khoa do.
-        Ngoai le:
-            CauHinhSaiError: khi khong co khoa nay.
+        """Lấy giá trị của một khóa cấp ngoài cùng, ví dụ: cau_hinh["mua"].
+
+        Tham số:
+            khoa: tên khóa trong cau_hinh.yaml.
+
+        Trả về:
+            Giá trị của khóa đó.
+
+        Ngoại lệ:
+            CauHinhSaiError: khi không có khóa này.
         """
         try:
             return self._du_lieu[khoa]
@@ -98,17 +108,18 @@ hoac khoa sai kieu."""
             raise CauHinhSaiError(f"cau_hinh.yaml khong co khoa '{khoa}'") from loi
 
     def lay_duong_dan(self, khoa: str) -> Path:
-        """Lay mot duong dan trong muc duong_dan, vi du: cau_hinh.lay_duong_dan("interim").
-        Tham so:
-            khoa: ten khoa con trong muc duong_dan cua cau_hinh.yaml.
-        Tra ve:
-            Duong dan tuong doi, tinh tu thu muc goc cua kho.
-        Ngoai le:
-            CauHinhSaiError: khi muc duong_dan khong co khoa nay.
+        """Lấy một đường dẫn trong mục duong_dan, ví dụ: cau_hinh.lay_duong_dan("interim").
+
+        Tham số:
+            khoa: tên khóa con trong mục duong_dan của cau_hinh.yaml.
+
+        Trả về:
+            Đường dẫn tương đối, tính từ thư mục gốc của kho.
+
+        Ngoại lệ:
+            CauHinhSaiError: khi mục duong_dan không có khóa này.
         """
         try:
             return Path(self["duong_dan"][khoa])
         except KeyError as loi:
             raise CauHinhSaiError(f"cau_hinh.yaml thieu khoa duong_dan.{khoa}") from loi
-        
-
