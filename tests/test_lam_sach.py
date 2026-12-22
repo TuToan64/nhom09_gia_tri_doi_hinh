@@ -51,7 +51,15 @@ def test_lam_sach_khong_sua_dau_vao() -> None:
 
 
 def test_thong_ke_lam_sach_khop_so_tinh_tay() -> None:
-    truoc = pd.read_csv(THU_MUC_MAU / "mau_tran_dau_bat_bien.csv")
+    truoc = pd.DataFrame(
+        [
+            ["premier_league", "2016-17", "2016-08-13", "Hull City", "Leicester City", "2-1"],
+            ["premier_league", "2016-17", "2016-08-13", "Hull City", "Leicester City", "2-1"],
+            ["premier_league", "2016-17", "2016-08-14", "Arsenal", "Liverpool", "1-0"],
+            ["premier_league", "2016-17", "2016-08-15", "Chelsea", "West Ham", "[cancelled]"],
+        ],
+        columns=["giai", "mua", "ngay_tho", "doi_nha", "doi_khach", "ty_so_tho"],
+    )
     assert thong_ke_lam_sach(truoc, lam_sach(truoc)) == {
         "gia_tri_thieu": 1,       # dong 4: [cancelled]
         "ban_ghi_trung": 1,       # dong 2 trung dong 1

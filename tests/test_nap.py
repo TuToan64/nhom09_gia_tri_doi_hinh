@@ -8,13 +8,13 @@ import pandas as pd
 import pytest
 
 # Import hàm công khai, các lớp nguồn và bộ ngoại lệ tự định nghĩa
-from src.gia_tri_doi_hinh.lop_co_so import (
+from gia_tri_doi_hinh.lop_co_so import (
     BangRongError,
     DinhDangTepError,
     ThieuCotError,
     ThieuTepError,
 )
-from src.gia_tri_doi_hinh.nap import NguonVanBanTranDau, nap_du_lieu
+from gia_tri_doi_hinh.nap import NguonVanBanTranDau, nap_du_lieu
 
 # Đường dẫn thư mục dữ liệu mẫu kiểm thử
 THU_MUC_MAU = Path(__file__).parent / "du_lieu_mau"
@@ -62,7 +62,7 @@ def test_nap_du_lieu_txt_ten_tep_sai_khuon_mau():
     with pytest.raises(DinhDangTepError) as exc_info:
       nap_du_lieu(path_sai_ten)
 
-    assert "sai khuon" in str(exc_info.value)
+    assert "sai khuôn" in str(exc_info.value)
 
 
 def test_nap_du_lieu_bang_rong():
