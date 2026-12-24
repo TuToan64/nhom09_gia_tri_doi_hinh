@@ -2,7 +2,7 @@
 
 Cách gọi, tại thư mục gốc của kho:
     python chay.py --giai-doan tat-ca --cau-hinh cau_hinh.yaml
-    python chay.py --giai-doan nap        # 27 tệp thô -> 3 bảng trong data/interim/
+    python chay.py --giai-doan nap        # data/raw/ -> 3 bảng trong data/interim/
     python chay.py --giai-doan lam-sach   # data/interim/ -> data/processed/
     python chay.py --giai-doan phan-tich  # data/processed/ -> ket_qua/bang/
     python chay.py --giai-doan bieu-do    # data/processed/ -> ket_qua/hinh/
