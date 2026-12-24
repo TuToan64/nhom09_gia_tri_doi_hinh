@@ -1,8 +1,8 @@
-# Phan tich moi lien he giua gia tri doi hinh va thu hang o 5 giai bong da hang dau chau Au, mua 2016/17-2020/21
+# Phan tich moi lien he giua gia tri doi hinh va thu hang o 5 giai bong da hang dau chau Au, mua 2016/17-2025/26
 
 ## Cau hoi phan tich
 
-Ở 5 giải bóng đá lớn nhất châu Âu (2016/17–2020/21), đội có đội hình đắt hơn có xếp hạng cao hơn không,
+Ở 5 giải bóng đá lớn nhất châu Âu (2016/17–2025/26), đội có đội hình đắt hơn có xếp hạng cao hơn không,
 và đội nào đá tốt nhất so với giá trị đội hình?
 
 ## Nguon du lieu
@@ -10,7 +10,7 @@ và đội nào đá tốt nhất so với giá trị đội hình?
 | Nguồn | Tệp dùng | Nội dung | Giấy phép |
 |---|---|---|---|
 | Transfermarkt trên Kaggle (`davidcariboo/player-scores`, phiên bản 679) | `appearances.csv`, `player_valuations.csv` | Cầu thủ ra sân từng trận (số phút), giá trị cầu thủ theo ngày | CC0 |
-| openfootball (GitHub: england, espana, deutschland, italy, europe) | 25 tệp `.txt` (5 giải × 5 mùa) | Kết quả từng trận: ngày, đội nhà, đội khách, tỷ số | CC0 1.0 |
+| openfootball (GitHub: england, espana, deutschland, italy, europe) | 50 tệp `.txt` (5 giải × 10 mùa) | Kết quả từng trận: ngày, đội nhà, đội khách, tỷ số | CC0 1.0 |
 
 Hai nguồn ghép với nhau theo khoá `(ngay, club_id)`.
 
@@ -40,19 +40,21 @@ Yêu cầu: Python 3.12.10. Các lệnh dưới đây chạy tại thư mục g�
    [Kaggle](https://www.kaggle.com/datasets/davidcariboo/player-scores) (Version 679), giải nén
    `archive.zip`, đặt `appearances.csv` và `player_valuations.csv` vào `data/raw/transfermarkt/`.
 
-   **b. openfootball (25 tệp).** Dán vào terminal:
+   **b. openfootball (50 tệp).** Dán vào terminal (Premier League cần hai lệnh vì tệp 2019-20 ở
+   bản mới nhất đã bị sửa so với bản nhóm dùng):
    ```
    curl.exe -fsSL --create-dirs "https://raw.githubusercontent.com/openfootball/england/9ee7a0c351805c99cc334478a9bf04b7d0432fec/{2016-17,2017-18,2018-19,2019-20,2020-21}/1-premierleague.txt" -o "data/raw/openfootball/premier_league_#1.txt"
-   curl.exe -fsSL --create-dirs "https://raw.githubusercontent.com/openfootball/espana/80035a93dd4920985af52aa097a54a6fb888563b/{2016-17,2017-18,2018-19,2019-20,2020-21}/1-liga.txt" -o "data/raw/openfootball/la_liga_#1.txt"
-   curl.exe -fsSL --create-dirs "https://raw.githubusercontent.com/openfootball/deutschland/c34532ab6950aa0089ef1c736ffdb8c818c3356f/{2016-17,2017-18,2018-19,2019-20,2020-21}/1-bundesliga.txt" -o "data/raw/openfootball/bundesliga_#1.txt"
-   curl.exe -fsSL --create-dirs "https://raw.githubusercontent.com/openfootball/italy/48954d163c312aa705efacb64f771267031fe6eb/{2016-17,2017-18,2018-19,2019-20,2020-21}/1-seriea.txt" -o "data/raw/openfootball/serie_a_#1.txt"
-   curl.exe -fsSL --create-dirs "https://raw.githubusercontent.com/openfootball/europe/63df627f3c87ce71708f016522ea236cf74332c3/france/{2016-17,2017-18,2018-19,2019-20,2020-21}_fr1.txt" -o "data/raw/openfootball/ligue_1_#1.txt"
+   curl.exe -fsSL --create-dirs "https://raw.githubusercontent.com/openfootball/england/6e4993ec11ef5f5951ad0d6406f2c98eafa57c34/{2021-22,2022-23,2023-24,2024-25,2025-26}/1-premierleague.txt" -o "data/raw/openfootball/premier_league_#1.txt"
+   curl.exe -fsSL --create-dirs "https://raw.githubusercontent.com/openfootball/espana/2a585f770010c88d2bd9875f7ab9ecbcf8a9d5dd/{2016-17,2017-18,2018-19,2019-20,2020-21,2021-22,2022-23,2023-24,2024-25,2025-26}/1-liga.txt" -o "data/raw/openfootball/la_liga_#1.txt"
+   curl.exe -fsSL --create-dirs "https://raw.githubusercontent.com/openfootball/deutschland/c34532ab6950aa0089ef1c736ffdb8c818c3356f/{2016-17,2017-18,2018-19,2019-20,2020-21,2021-22,2022-23,2023-24,2024-25,2025-26}/1-bundesliga.txt" -o "data/raw/openfootball/bundesliga_#1.txt"
+   curl.exe -fsSL --create-dirs "https://raw.githubusercontent.com/openfootball/italy/a2397b0ffd9cbbb609c77950f9e496de28f4db99/{2016-17,2017-18,2018-19,2019-20,2020-21,2021-22,2022-23,2023-24,2024-25,2025-26}/1-seriea.txt" -o "data/raw/openfootball/serie_a_#1.txt"
+   curl.exe -fsSL --create-dirs "https://raw.githubusercontent.com/openfootball/europe/ad0889ecbffdeee33bb2681cb9c7c4e72f1b76ab/france/{2016-17,2017-18,2018-19,2019-20,2020-21,2021-22,2022-23,2023-24,2024-25,2025-26}_fr1.txt" -o "data/raw/openfootball/ligue_1_#1.txt"
    ```
-   Trên macOS/Linux thay `curl.exe` bằng `curl`. Kết quả: 25 tệp trong `data/raw/openfootball/`.
+   Trên macOS/Linux thay `curl.exe` bằng `curl`. Kết quả: 50 tệp trong `data/raw/openfootball/`.
 
-   Khi chạy, chương trình kiểm tra mã SHA-256 của cả 27 tệp và dừng nếu thiếu tệp hoặc sai phiên bản.
+   Khi chạy, chương trình kiểm tra mã SHA-256 của cả 52 tệp và dừng nếu thiếu tệp hoặc sai phiên bản.
 
-3. Chạy toàn bộ chương trình (không cần mạng, khoảng 20 giây):
+3. Chạy toàn bộ chương trình (không cần mạng, khoảng 30 giây):
    ```
    python chay.py --giai-doan tat-ca
    ```
@@ -81,8 +83,8 @@ nhom09_gia_tri_doi_hinh/
 |-- .gitignore
 |-- data/                        # không đưa lên GitHub
 |   |-- raw/                     # dữ liệu gốc, chỉ đọc
-|   |   |-- CACH_LAY_DU_LIEU.md  # đường dẫn, dung lượng, SHA-256 của 27 tệp
-|   |   |-- openfootball/        # 25 tệp <giai>_<mua>.txt, ví dụ premier_league_2016-17.txt
+|   |   |-- CACH_LAY_DU_LIEU.md  # đường dẫn, dung lượng, SHA-256 của 52 tệp
+|   |   |-- openfootball/        # 50 tệp <giai>_<mua>.txt, ví dụ premier_league_2016-17.txt
 |   |   `-- transfermarkt/       # appearances.csv, player_valuations.csv
 |   |-- external/                # để trống: quy tắc chuẩn hoá nằm trong cau_hinh.yaml
 |   |-- interim/                 # tran_dau_tho.csv, ra_san_tho.csv, dinh_gia_tho.csv
@@ -141,15 +143,16 @@ nhom09_gia_tri_doi_hinh/
 |---|---|---|
 | Tỷ số lưu dạng chuỗi nhiều khuôn (`2-1 (1-0)`, `[cancelled]`, `[awarded]`) | Tách bằng biểu thức chính quy thành hai số | Cần số để tính điểm |
 | Ngày thiếu năm (`Sat Aug 13`) | Chọn năm (đầu mùa hoặc cuối mùa) khớp với thứ trong tuần | Suy năm theo tháng dễ sai với mùa kéo dài vì COVID |
-| Tên đội viết nhiều kiểu (171 cách viết cho 139 đội) | Ánh xạ sang `club_id` theo `cau_hinh.yaml` | Tạo khoá chung để ghép với Transfermarkt |
+| Tên đội viết nhiều kiểu (243 cách viết cho 161 đội) | Ánh xạ sang `club_id` theo `cau_hinh.yaml` | Tạo khoá chung để ghép với Transfermarkt |
 | 101 trận Ligue 1 mùa 2019/20 bị huỷ, không có tỷ số | Loại khỏi bảng trận; xếp hạng theo điểm mỗi trận | Giải dừng sớm vì COVID, các đội đá số trận khác nhau |
 | Trận ghi lặp | Kiểm tra theo giải, mùa, ngày, hai đội và tỷ số; bỏ bản lặp | Một trận đếm hai lần sẽ làm sai điểm; dữ liệu hiện không có trận lặp |
 | Trận Bastia – Lyon 2016/17 ghi 0-0, kết quả chính thức 0-3 | Sửa theo mục `sua_ket_qua` trong cấu hình | Dùng kết quả chính thức (quyết định kỷ luật của LFP) |
-| 3 trận xử thắng | Giữ khi tính bảng xếp hạng, loại ở phân tích mức trận | Tỷ số không phản ánh trận đấu thực tế |
-| Ngày lệch 1 ngày giữa hai nguồn (8 lượt đội × trận) | Cho phép lệch tối đa 1 ngày khi ghép | Khác biệt do giờ đá muộn |
-| Granada ngày 13/12/2020 không có đội hình | Loại ở phân tích mức trận | Không có dữ liệu để tính giá trị |
-| 31 lượt đội × trận ghi ít hơn 11 cầu thủ | Tính giá trị theo tỷ trọng số phút | Giá trị không bị thổi phồng hay hụt vì đội hình ghi thiếu |
-| Cầu thủ không có định giá trước mùa (1,23% số phút) | Tính bằng 0 | Đã thử lấy lần định giá đầu tiên trong mùa: các con số trong `ket_qua` chỉ lệch từ chữ số thập phân thứ tư |
+| 4 trận xử thắng | Giữ khi tính bảng xếp hạng, loại ở phân tích mức trận | Tỷ số không phản ánh trận đấu thực tế |
+| Ngày lệch 1 ngày giữa hai nguồn (12 lượt đội × trận) | Cho phép lệch tối đa 1 ngày khi ghép | Cùng một trận nhưng hai nguồn ghi ngày khác nhau; một đội không đá hai trận trong hai ngày liền nên không ghép nhầm |
+| 2 trận không có đội hình trong Transfermarkt (Granada ngày 13/12/2020; Nantes – Toulouse ngày 17/5/2026) | Loại ở phân tích mức trận | Không có dữ liệu để tính giá trị |
+| 1 dòng ra sân ghi 0 phút | Loại | Không có phút thi đấu để tính tỷ trọng |
+| 34 lượt đội × trận ghi ít hơn 11 cầu thủ | Tính giá trị theo tỷ trọng số phút | Giá trị không bị thổi phồng hay hụt vì đội hình ghi thiếu |
+| Cầu thủ không có định giá trước mùa (0,99% số phút) | Tính bằng 0 | Đã thử lấy lần định giá đầu tiên trong mùa: các con số trong `ket_qua` chỉ lệch từ chữ số thập phân thứ tư |
 
 Khớp với `thong_ke_lam_sach` trong `ket_qua/tom_tat.json` (cộng trên cả ba bảng thô):
 
@@ -157,30 +160,31 @@ Khớp với `thong_ke_lam_sach` trong `ket_qua/tom_tat.json` (cộng trên cả
 |---|---|---|
 | `gia_tri_thieu` | 101 | 101 trận bị huỷ, không có tỷ số |
 | `ban_ghi_trung` | 0 | Trận ghi lặp |
-| `kieu_sai` | 18.058 | Tỷ số và ngày đổi sang kiểu số, kiểu ngày cho 9.029 trận × 2 lượt đội |
-| `danh_muc_chuan_hoa` | 18.058 | Tên đội đổi sang `club_id` cho 9.029 trận × 2 lượt đội |
+| `kieu_sai` | 35.875 | Tỷ số và ngày đổi sang kiểu số, kiểu ngày cho 17.937 trận × 2 lượt đội (35.874), cộng 1 dòng ra sân ghi 0 phút |
+| `danh_muc_chuan_hoa` | 35.874 | Tên đội đổi sang `club_id` cho 17.937 trận × 2 lượt đội |
 
 ## Ket qua chinh
 
 Mọi con số lấy từ khoá `ket_qua` trong `ket_qua/tom_tat.json`.
 
-**Mức trận** (`tran_so_tran` = 9.026 trận, bỏ trận xử thắng và trận thiếu đội hình): đội có đội hình
-đắt hơn thắng 51,43% số trận (`tran_ty_le_dat_hon_thang`), hoà 24,64% (`tran_ty_le_hoa`),
-thua 23,93% (`tran_ty_le_dat_hon_thua`).
+**Mức trận** (`tran_so_tran` = 17.931 trận, bỏ trận xử thắng và trận thiếu đội hình): đội có đội hình
+đắt hơn thắng 51,15% số trận (`tran_ty_le_dat_hon_thang`), hoà 25,01% (`tran_ty_le_hoa`),
+thua 23,85% (`tran_ty_le_dat_hon_thua`).
 
-**Mức mùa** (`mua_so_luot_doi_mua` = 490 lượt đội × mùa, 25 giải-mùa):
+**Mức mùa** (`mua_so_luot_doi_mua` = 974 lượt đội × mùa, 50 giải-mùa):
 
-- Tương quan hạng Spearman giữa hạng giá trị và thứ hạng, tính riêng từng giải-mùa: trung vị 0,7579
-  (`mua_spearman_trung_vi`), trung bình 0,7419 (`mua_spearman_tb`).
-- Tương quan Pearson giữa logarit giá trị tương đối và điểm mỗi trận: 0,7778 (`mua_pearson_ln_r_diem`).
-- Đội đắt nhất vô địch ở 76% số giải-mùa (`mua_ti_le_dat_nhat_vo_dich`); 74% đội nằm trong 4 đội
+- Tương quan hạng Spearman giữa hạng giá trị và thứ hạng, tính riêng từng giải-mùa: trung vị 0,7617
+  (`mua_spearman_trung_vi`), trung bình 0,7522 (`mua_spearman_tb`).
+- Tương quan Pearson giữa logarit giá trị tương đối và điểm mỗi trận: 0,7802 (`mua_pearson_ln_r_diem`).
+- Đội đắt nhất vô địch ở 68% số giải-mùa (`mua_ti_le_dat_nhat_vo_dich`); 74% đội nằm trong 4 đội
   đắt nhất cũng kết thúc trong top 4 (`mua_ti_le_top4`).
 
-Trả lời vế một: có, đội hình đắt hơn đi kèm thứ hạng cao hơn, mối liên hệ mạnh và lặp lại ở cả 25 giải-mùa.
+Trả lời vế một: có, đội hình đắt hơn đi kèm thứ hạng cao hơn. Mối liên hệ mạnh và dương ở cả 50
+giải-mùa (hệ số Spearman thấp nhất 0,44 ở Bundesliga 2016/17).
 
 **Mức đội**: đội có số điểm vượt kỳ vọng theo giá trị đội hình cao nhất là Manchester City
-(`doi_tot_nhat`, `doi_tot_nhat_giai` = premier_league), vượt 18,43 điểm mỗi 38 trận
-(`doi_tot_nhat_pae_38`), độ dao động 2,99 (`doi_tot_nhat_sd_dao_dong`).
+(`doi_tot_nhat`, `doi_tot_nhat_giai` = premier_league), vượt 15,99 điểm mỗi 38 trận
+(`doi_tot_nhat_pae_38`), độ dao động 2,18 (`doi_tot_nhat_sd_dao_dong`).
 
 ## Moi truong
 

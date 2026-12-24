@@ -10,29 +10,29 @@ Ba bảng giữ nguyên giá trị như nguồn ghi: mọi ô lưu dạng chữ,
 
 ### data/interim/tran_dau_tho.csv
 
-Nguồn: 25 tệp `.txt` của openfootball. Mỗi dòng là một trận. 9.130 dòng.
+Nguồn: 50 tệp `.txt` của openfootball. Mỗi dòng là một trận. 18.038 dòng.
 
 | Cột | Kiểu | Ý nghĩa | Đơn vị | Miền giá trị |
 |---|---|---|---|---|
 | giai | chuỗi | Giải đấu, lấy từ tên tệp | — | premier_league, la_liga, bundesliga, serie_a, ligue_1 |
-| mua | chuỗi | Mùa giải, lấy từ tên tệp | — | 2016-17, 2017-18, 2018-19, 2019-20, 2020-21 |
-| ngay_tho | chuỗi | Ngày đá, giữ như tệp ghi | — | `Sat Aug 13` (không có năm) hoặc `Fri Aug 12 2016`; 105 dòng có năm |
-| doi_nha | chuỗi | Tên đội nhà, giữ như tệp ghi | — | 171 cách viết (tính chung hai cột đội) cho 139 câu lạc bộ |
+| mua | chuỗi | Mùa giải, lấy từ tên tệp | — | 10 mùa, từ 2016-17 đến 2025-26 |
+| ngay_tho | chuỗi | Ngày đá, giữ như tệp ghi | — | `Sat Aug 13` (không có năm) hoặc `Fri Aug 12 2016`; 151 dòng có năm |
+| doi_nha | chuỗi | Tên đội nhà, giữ như tệp ghi | — | 243 cách viết (tính chung hai cột đội) cho 161 câu lạc bộ |
 | doi_khach | chuỗi | Tên đội khách, giữ như tệp ghi | — | Như `doi_nha` |
-| ty_so_tho | chuỗi | Tỷ số cả trận, kèm tỷ số hiệp một nếu có | bàn thắng | `2-1 (1-0)`: 8.411 dòng; `2-1`: 615; `[cancelled]`: 101 (Ligue 1 2019-20); `0-3 [awarded]`: 3 |
+| ty_so_tho | chuỗi | Tỷ số cả trận, kèm tỷ số hiệp một nếu có | bàn thắng | `2-1 (1-0)`: 16.866 dòng; `2-1`: 1.067; `[cancelled]`: 101 (Ligue 1 2019-20); `0-2 [awarded]`: 4 |
 
 ### data/interim/ra_san_tho.csv
 
-Nguồn: `appearances.csv` của Transfermarkt, đã lọc 5 giải và khoảng ngày 01/07/2016 – 30/06/2021.
-Mỗi dòng là một cầu thủ ra sân trong một trận. 254.570 dòng (tệp gốc 1.894.350 dòng).
+Nguồn: `appearances.csv` của Transfermarkt, đã lọc 5 giải và khoảng ngày 01/07/2016 – 30/06/2026.
+Mỗi dòng là một cầu thủ ra sân trong một trận. 527.027 dòng (tệp gốc 1.894.350 dòng).
 
 | Cột | Kiểu | Ý nghĩa | Đơn vị | Miền giá trị |
 |---|---|---|---|---|
-| player_id | số nguyên (lưu dạng chữ) | Mã cầu thủ trên Transfermarkt | — | 5.266 cầu thủ |
-| player_club_id | số nguyên (lưu dạng chữ) | Mã câu lạc bộ cầu thủ khoác áo trong trận đó | — | 139 câu lạc bộ |
-| date | chuỗi `YYYY-MM-DD` | Ngày đá | ngày | 2016-08-12 đến 2021-05-23 |
+| player_id | số nguyên (lưu dạng chữ) | Mã cầu thủ trên Transfermarkt | — | 8.285 cầu thủ |
+| player_club_id | số nguyên (lưu dạng chữ) | Mã câu lạc bộ cầu thủ khoác áo trong trận đó | — | 161 câu lạc bộ |
+| date | chuỗi `YYYY-MM-DD` | Ngày đá | ngày | 2016-08-12 đến 2026-05-24 |
 | competition_id | chuỗi | Mã giải của Transfermarkt | — | GB1 (Premier League), ES1 (La Liga), L1 (Bundesliga), IT1 (Serie A), FR1 (Ligue 1) |
-| minutes_played | số nguyên (lưu dạng chữ) | Số phút có mặt trên sân | phút | 1 đến 90 |
+| minutes_played | số nguyên (lưu dạng chữ) | Số phút có mặt trên sân | phút | 0 đến 90 (1 dòng ghi 0 phút) |
 
 ### data/interim/dinh_gia_tho.csv
 
