@@ -30,6 +30,7 @@ Các lệnh dưới đây chạy tại thư mục gốc của kho.
    Windows:
    ```
    py -3.12 -m venv .venv
+   Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass -Force
    .venv\Scripts\activate
    pip install -r requirements.txt
    ```
