@@ -9,8 +9,8 @@ và đội nào đá tốt nhất so với giá trị đội hình?
 
 | Nguồn | Tệp dùng | Nội dung | Giấy phép |
 |---|---|---|---|
-| Transfermarkt trên Kaggle (`davidcariboo/player-scores`, phiên bản 679) | `appearances.csv`, `player_valuations.csv` | Cầu thủ ra sân từng trận (số phút), giá trị cầu thủ theo ngày | CC0 |
-| openfootball (GitHub: england, espana, deutschland, italy, europe) | 50 tệp `.txt` (5 giải × 10 mùa) | Kết quả từng trận: ngày, đội nhà, đội khách, tỷ số | CC0 1.0 |
+| [Transfermarkt](https://www.kaggle.com/datasets/davidcariboo/player-scores) trên Kaggle (`davidcariboo/player-scores`, phiên bản 679) | `appearances.csv`, `player_valuations.csv` | Cầu thủ ra sân từng trận (số phút), giá trị cầu thủ theo ngày | CC0 |
+| [openfootball](https://github.com/openfootball) (GitHub: england, espana, deutschland, italy, europe) | 50 tệp `.txt` (5 giải × 10 mùa) | Kết quả từng trận: ngày, đội nhà, đội khách, tỷ số | CC0 1.0 |
 
 Hai nguồn ghép với nhau theo khoá `(ngay, club_id)`.
 
