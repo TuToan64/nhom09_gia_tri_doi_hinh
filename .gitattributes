@@ -1,0 +1,4 @@
+# Giu nguyen tung byte cua du lieu tho (khong doi ky tu xuong dong) de ma SHA-256 khong doi
+data/raw/** -text
+# appearances.csv nang 198,4 MB, vuot gioi han 100 MB moi tep cua GitHub nen luu bang Git LFS
+data/raw/transfermarkt/appearances.csv filter=lfs diff=lfs merge=lfs -text

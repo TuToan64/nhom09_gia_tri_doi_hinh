@@ -104,7 +104,7 @@ class VeBieuDo:
         ax.set_xlabel("Nhóm chênh lệch giá trị ln(V_nhà / V_khách)")
         ax.set_ylabel("Tỷ lệ kết quả (%)")
         ax.set_title("Mức trận: Tỷ lệ kết quả thực tế (cột chồng 100%) và dự báo Poisson")
-        ax.legend(loc="upper right", fontsize=8.5)
+        ax.legend(loc="upper left", bbox_to_anchor=(1.01, 1.0), fontsize=8.5)
         ax.grid(axis="y", linestyle="--", alpha=0.4)
 
         return self._luu_hinh(fig, thu_muc / "h1_ket_qua_theo_chenh_lech.png")
@@ -142,7 +142,7 @@ class VeBieuDo:
         ax.set_yticks(np.arange(len(nhan_y)))
         ax.set_yticklabels(nhan_y)
         ax.set_xticks(np.arange(len(nhan_x)))
-        ax.set_xticklabels(nhan_x)
+        ax.set_xticklabels(nhan_x, rotation=30, ha="right")
 
         for i in range(ma_tran.shape[0]):
             for j in range(ma_tran.shape[1]):
