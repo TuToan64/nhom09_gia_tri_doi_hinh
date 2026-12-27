@@ -56,7 +56,7 @@ Các lệnh dưới đây chạy tại thư mục gốc của kho.
    ```
    python chay.py --giai-doan tat-ca
    ```
-   Chạy riêng từng giai đoạn theo thứ tự: `--giai-doan nap`, `lam-sach`, `phan-tich`, `bieu-do`.
+   Có thể chạy riêng từng giai đoạn theo thứ tự: `--giai-doan nap`, `lam-sach`, `phan-tich`, `bieu-do`.
    Dùng tệp cấu hình khác: thêm `--cau-hinh <duong_dan.yaml>`.
    Kết quả nằm trong `ket_qua/`, nhật ký lần chạy trong `ket_qua/nhat_ky.log`.
 
