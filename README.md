@@ -85,7 +85,6 @@ nhom09_gia_tri_doi_hinh/
 |   |   |-- CACH_LAY_DU_LIEU.md  # đường dẫn, dung lượng, SHA-256 của 52 tệp
 |   |   |-- openfootball/        # 50 tệp <giai>_<mua>.txt, ví dụ premier_league_2016-17.txt
 |   |   `-- transfermarkt/       # appearances.csv (Git LFS), player_valuations.csv
-|   |-- external/                # để trống: quy tắc chuẩn hoá nằm trong cau_hinh.yaml
 |   |-- interim/                 # tran_dau_tho.csv, ra_san_tho.csv, dinh_gia_tho.csv
 |   `-- processed/               # tran_dau.csv, cau_thu_tran.csv
 |-- src/
