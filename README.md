@@ -16,7 +16,14 @@ Hai nguồn ghép với nhau theo khoá `(ngay, club_id)`.
 
 ## Cach chay
 
-Yêu cầu: Python 3.12.10. Các lệnh dưới đây chạy tại thư mục gốc của kho.
+Yêu cầu: Python 3.12.10 và Git có Git LFS (Git for Windows đã kèm sẵn, kiểm tra bằng
+`git lfs version`). Tải kho về:
+```
+git lfs install
+git clone https://github.com/TuToan64/nhom09_gia_tri_doi_hinh.git
+cd nhom09_gia_tri_doi_hinh
+```
+Các lệnh dưới đây chạy tại thư mục gốc của kho.
 
 1. Tạo môi trường ảo và cài thư viện.
 
@@ -33,26 +40,16 @@ Yêu cầu: Python 3.12.10. Các lệnh dưới đây chạy tại thư mục g�
    pip install -r requirements.txt
    ```
 
-2. Lấy dữ liệu thô (làm một lần, cần mạng). Danh sách tệp, dung lượng và mã SHA-256 có trong
-   `data/raw/CACH_LAY_DU_LIEU.md`.
-
-   **a. Transfermarkt (2 tệp).** Tải tay từ
-   [Kaggle](https://www.kaggle.com/datasets/davidcariboo/player-scores) (Version 679), giải nén
-   `archive.zip`, đặt `appearances.csv` và `player_valuations.csv` vào `data/raw/transfermarkt/`.
-
-   **b. openfootball (50 tệp).** Dán vào terminal (Premier League cần hai lệnh vì tệp 2019-20 ở
-   bản mới nhất đã bị sửa so với bản nhóm dùng):
+2. Kiểm tra dữ liệu thô. Cả 52 tệp gốc đã có sẵn trong `data/raw/`, không cần tải thêm. Riêng
+   `transfermarkt/appearances.csv` (198,4 MB) được lưu bằng Git LFS vì vượt giới hạn 100 MB mỗi
+   tệp của GitHub. Nếu tệp này chỉ nặng vài trăm byte (kho được clone khi máy chưa có Git LFS),
+   chạy:
    ```
-   curl.exe -fsSL --create-dirs "https://raw.githubusercontent.com/openfootball/england/9ee7a0c351805c99cc334478a9bf04b7d0432fec/{2016-17,2017-18,2018-19,2019-20,2020-21}/1-premierleague.txt" -o "data/raw/openfootball/premier_league_#1.txt"
-   curl.exe -fsSL --create-dirs "https://raw.githubusercontent.com/openfootball/england/6e4993ec11ef5f5951ad0d6406f2c98eafa57c34/{2021-22,2022-23,2023-24,2024-25,2025-26}/1-premierleague.txt" -o "data/raw/openfootball/premier_league_#1.txt"
-   curl.exe -fsSL --create-dirs "https://raw.githubusercontent.com/openfootball/espana/2a585f770010c88d2bd9875f7ab9ecbcf8a9d5dd/{2016-17,2017-18,2018-19,2019-20,2020-21,2021-22,2022-23,2023-24,2024-25,2025-26}/1-liga.txt" -o "data/raw/openfootball/la_liga_#1.txt"
-   curl.exe -fsSL --create-dirs "https://raw.githubusercontent.com/openfootball/deutschland/c34532ab6950aa0089ef1c736ffdb8c818c3356f/{2016-17,2017-18,2018-19,2019-20,2020-21,2021-22,2022-23,2023-24,2024-25,2025-26}/1-bundesliga.txt" -o "data/raw/openfootball/bundesliga_#1.txt"
-   curl.exe -fsSL --create-dirs "https://raw.githubusercontent.com/openfootball/italy/a2397b0ffd9cbbb609c77950f9e496de28f4db99/{2016-17,2017-18,2018-19,2019-20,2020-21,2021-22,2022-23,2023-24,2024-25,2025-26}/1-seriea.txt" -o "data/raw/openfootball/serie_a_#1.txt"
-   curl.exe -fsSL --create-dirs "https://raw.githubusercontent.com/openfootball/europe/ad0889ecbffdeee33bb2681cb9c7c4e72f1b76ab/france/{2016-17,2017-18,2018-19,2019-20,2020-21,2021-22,2022-23,2023-24,2024-25,2025-26}_fr1.txt" -o "data/raw/openfootball/ligue_1_#1.txt"
+   git lfs pull
    ```
-   Trên macOS/Linux thay `curl.exe` bằng `curl`. Kết quả: 50 tệp trong `data/raw/openfootball/`.
-
-   Khi chạy, chương trình kiểm tra mã SHA-256 của cả 52 tệp và dừng nếu thiếu tệp hoặc sai phiên bản.
+   Nguồn, dung lượng, mã SHA-256 của từng tệp và cách tải lại từ nguồn gốc có trong
+   `data/raw/CACH_LAY_DU_LIEU.md`. Khi chạy, chương trình kiểm tra mã SHA-256 của cả 52 tệp và
+   dừng nếu thiếu tệp hoặc sai phiên bản.
 
 3. Chạy toàn bộ chương trình (không cần mạng, khoảng 30 giây):
    ```
@@ -67,8 +64,9 @@ Yêu cầu: Python 3.12.10. Các lệnh dưới đây chạy tại thư mục g�
    pytest -q
    ```
 
-5. Mở notebook khảo sát (không bắt buộc): cài thêm `pip install ipykernel`, rồi mở
-   `notebooks/1.0-khao-sat-ban-dau.ipynb` trong VS Code. Chương trình chính không dùng notebook.
+5. Mở notebook khảo sát dữ liệu đã làm sạch (không bắt buộc): chạy bước 3 trước để có
+   `data/processed/`, cài thêm `pip install ipykernel`, rồi mở
+   `notebooks/eda-sau-khi-lam-sach.ipynb` trong VS Code. Chương trình chính không dùng notebook.
 
 ## Cau truc thu muc
 
@@ -81,11 +79,12 @@ nhom09_gia_tri_doi_hinh/
 |-- cau_hinh.yaml                # đường dẫn, tham số, quy tắc chuẩn hoá tên đội, mã SHA-256
 |-- chay.py                      # điểm vào duy nhất của chương trình
 |-- .gitignore
-|-- data/                        # không đưa lên GitHub
+|-- .gitattributes               # giữ nguyên byte của data/raw/, Git LFS cho appearances.csv
+|-- data/                        # chỉ raw/ được đưa lên GitHub
 |   |-- raw/                     # dữ liệu gốc, chỉ đọc
 |   |   |-- CACH_LAY_DU_LIEU.md  # đường dẫn, dung lượng, SHA-256 của 52 tệp
 |   |   |-- openfootball/        # 50 tệp <giai>_<mua>.txt, ví dụ premier_league_2016-17.txt
-|   |   `-- transfermarkt/       # appearances.csv, player_valuations.csv
+|   |   `-- transfermarkt/       # appearances.csv (Git LFS), player_valuations.csv
 |   |-- external/                # để trống: quy tắc chuẩn hoá nằm trong cau_hinh.yaml
 |   |-- interim/                 # tran_dau_tho.csv, ra_san_tho.csv, dinh_gia_tho.csv
 |   `-- processed/               # tran_dau.csv, cau_thu_tran.csv
@@ -105,7 +104,7 @@ nhom09_gia_tri_doi_hinh/
 |   |-- test_phan_tich.py
 |   `-- test_bieu_do.py
 |-- notebooks/
-|   `-- 1.0-khao-sat-ban-dau.ipynb   # khảo sát dữ liệu ban đầu
+|   `-- eda-sau-khi-lam-sach.ipynb   # EDA dữ liệu đã làm sạch
 |-- ket_qua/                     # do chương trình sinh ra, không đưa lên GitHub
 |   |-- hinh/                    # h1–h4 dạng .png
 |   |-- bang/                    # b1–b4 dạng .csv

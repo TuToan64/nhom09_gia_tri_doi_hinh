@@ -80,7 +80,7 @@ lam_sach:
 phan_tich:
   # Tỉ lệ giá trị trên sân (đội nhà / đội khách) dùng để chia nhóm trận
   moc_ti_le: [0.5, 0.8, 1.25, 2.0]
-  nhan_nhom: ["Khach dat gap hon 2 lan", "Khach dat hon", "Ngang nhau", "Nha dat hon", "Nha dat gap hon 2 lan"]
+  nhan_nhom: ["Khách đắt gấp hơn 2 lần", "Khách đắt hơn", "Ngang nhau", "Nhà đắt hơn", "Nhà đắt gấp hơn 2 lần"]
   so_doi_hien_thi: 10
   # Điểm kỳ vọng xPts: số nhóm phân vị của chênh lệch giá trị d = ln(V_doi / V_doi_thu)
   so_nhom_xpts: 10
