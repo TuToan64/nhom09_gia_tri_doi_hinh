@@ -1,6 +1,6 @@
 # Phân công
 
-| MSSV | Họ tên | Các mô-đun và lớp phụ trách | Số commit |
+| MSSV | Họ tên | Các mô-đun và lớp phụ trách |
 |---|---|---|
 | 25280047 | Huỳnh Tú Toàn | `lop_co_so.py`: `NguonDuLieu`, `KiemTraMaBam`, `LoiDuAn` và 7 lớp ngoại lệ con; `cau_hinh.py`: `CauHinh`; `__init__.py`; `chay.py`; `cau_hinh.yaml`; `notebooks/eda-sau-khi-lam-sach.ipynb`; `README.md`; `tai_lieu/tu_dien_du_lieu.md` |
 | 25280050 | Nguyễn Thế Vinh | `nap.py`: `NguonVanBanTranDau`, `NguonCsv`, hàm `nap_du_lieu`; `test_nap.py` | 
