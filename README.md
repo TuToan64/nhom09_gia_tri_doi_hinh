@@ -41,7 +41,7 @@ Các lệnh dưới đây chạy tại thư mục gốc của kho.
    pip install -r requirements.txt
    ```
 
-   Kiểm tra dữ liệu thô. Cả 52 tệp gốc đã có sẵn trong `data/raw/`. Riêng
+   Cả 52 tệp gốc đã có sẵn trong `data/raw/`. Riêng
    `transfermarkt/appearances.csv` (198,4 MB) được lưu bằng Git LFS vì vượt giới hạn 100 MB mỗi
    tệp của GitHub. Nếu tệp này chỉ nặng vài trăm byte (kho được clone khi máy chưa có Git LFS),
    chạy:
