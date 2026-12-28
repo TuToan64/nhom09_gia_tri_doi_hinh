@@ -203,6 +203,7 @@ class VeBieuDo:
         ax.set_title(tieu_de)
         ax.set_xlabel("ln(giá trị đội / trung bình giải-mùa)")
         ax.set_ylabel("Điểm mỗi trận (điểm)")
+        ax.set_ylim(bottom=0)
         ax.legend(title="Giải đấu")
         ax.grid(True, linestyle="--", alpha=0.4)
 
