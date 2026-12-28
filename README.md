@@ -41,7 +41,7 @@ Các lệnh dưới đây chạy tại thư mục gốc của kho.
    pip install -r requirements.txt
    ```
 
-2. Kiểm tra dữ liệu thô. Cả 52 tệp gốc đã có sẵn trong `data/raw/`, không cần tải thêm. Riêng
+   Kiểm tra dữ liệu thô. Cả 52 tệp gốc đã có sẵn trong `data/raw/`. Riêng
    `transfermarkt/appearances.csv` (198,4 MB) được lưu bằng Git LFS vì vượt giới hạn 100 MB mỗi
    tệp của GitHub. Nếu tệp này chỉ nặng vài trăm byte (kho được clone khi máy chưa có Git LFS),
    chạy:
@@ -52,7 +52,7 @@ Các lệnh dưới đây chạy tại thư mục gốc của kho.
    `data/raw/CACH_LAY_DU_LIEU.md`. Khi chạy, chương trình kiểm tra mã SHA-256 của cả 52 tệp và
    dừng nếu thiếu tệp hoặc sai phiên bản.
 
-3. Chạy toàn bộ chương trình (không cần mạng, khoảng 30 giây):
+2. Chạy toàn bộ chương trình (không cần mạng, khoảng 30 giây):
    ```
    python chay.py --giai-doan tat-ca
    ```
@@ -60,12 +60,12 @@ Các lệnh dưới đây chạy tại thư mục gốc của kho.
    Dùng tệp cấu hình khác: thêm `--cau-hinh <duong_dan.yaml>`.
    Kết quả nằm trong `ket_qua/`, nhật ký lần chạy trong `ket_qua/nhat_ky.log`.
 
-4. Chạy kiểm thử (không cần tệp trong `data/`):
+3. Chạy kiểm thử (không cần tệp trong `data/`):
    ```
    pytest -q
    ```
 
-5. Mở notebook khảo sát dữ liệu đã làm sạch (không bắt buộc): chạy bước 3 trước để có
+4. Mở notebook khảo sát dữ liệu đã làm sạch (không bắt buộc): chạy bước 3 trước để có
    `data/processed/`, cài thêm `pip install ipykernel`, rồi mở
    `notebooks/eda-sau-khi-lam-sach.ipynb` trong VS Code. Chương trình chính không dùng notebook.
 
