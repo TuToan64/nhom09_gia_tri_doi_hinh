@@ -65,7 +65,7 @@ Các lệnh dưới đây chạy tại thư mục gốc của kho.
    pytest -q
    ```
 
-4. Mở notebook khảo sát dữ liệu đã làm sạch (không bắt buộc): chạy bước 3 trước để có
+4. Mở notebook khảo sát dữ liệu đã làm sạch (không bắt buộc): chạy bước 2 trước để có
    `data/processed/`, cài thêm `pip install ipykernel`, rồi mở
    `notebooks/eda-sau-khi-lam-sach.ipynb` trong VS Code. Chương trình chính không dùng notebook.
 
