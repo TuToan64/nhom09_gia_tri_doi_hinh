@@ -98,6 +98,7 @@ nhom09_gia_tri_doi_hinh/
 |       |-- phan_tich.py         # tổng hợp, trả lời câu hỏi
 |       `-- bieu_do.py           # vẽ biểu đồ
 |-- tests/
+|   |-- du_lieu_cho_test_nap/    # dữ liệu cho giai đoạn nạp
 |   |-- du_lieu_mau/             # tệp mẫu nhỏ (dưới 100 KB) cho kiểm thử
 |   |-- test_nap.py
 |   |-- test_lam_sach.py
