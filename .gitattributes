@@ -2,3 +2,4 @@
 data/raw/** -text
 # appearances.csv nang 198,4 MB, vuot gioi han 100 MB moi tep cua GitHub nen luu bang Git LFS
 data/raw/transfermarkt/appearances.csv filter=lfs diff=lfs merge=lfs -text
+*.pdf binary
